@@ -1,0 +1,360 @@
+.sidebar {
+    width: 280px;
+    background: var(--color-section);
+    border-left: 1px solid var(--color-outine);
+    height: calc(100vh - 97px);
+    position: sticky;
+    top: 97px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* توهج خفيف في الأعلى */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 100px;
+    background: radial-gradient(ellipse, rgba(66, 129, 119, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* =========================
+   Sidebar Content
+========================= */
+
+.sidebar_content {
+    padding: 32px 22px;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* تخصيص شريط التمرير */
+.sidebar_content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar_content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar_content::-webkit-scrollbar-thumb {
+    background: var(--color-outine);
+    border-radius: 10px;
+}
+
+.sidebar_content::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+}
+
+/* =========================
+   Logo Section
+========================= */
+
+.logo_section {
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.logo_section h2 {
+    color: var(--color-accent);
+    font-size: 24px;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+.logo_section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    right: 0;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-action), transparent);
+    border-radius: 2px;
+}
+
+.logo_section p {
+    margin-top: 12px;
+    color: var(--color-sub-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================
+   Navigation
+========================= */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav_item {
+    height: 56px;
+    border-radius: 18px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav_item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(66, 129, 119, 0.12);
+    border-radius: 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav_item:hover {
+    background: rgba(66, 129, 119, 0.08);
+    transform: translateX(-4px);
+    color: var(--color-accent);
+}
+
+.nav_item:hover::before {
+    opacity: 1;
+}
+
+.nav_item svg {
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.nav_item:hover svg {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.nav_item span {
+    position: relative;
+    z-index: 1;
+}
+
+/* العنصر النشط */
+.active {
+    background: rgba(66, 129, 119, 0.15) !important;
+    color: var(--color-action) !important;
+    font-weight: 700;
+    border: 1px solid rgba(66, 129, 119, 0.2);
+}
+
+.active::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    background: var(--color-action);
+    border-radius: 3px 0 0 3px;
+}
+
+.active svg {
+    color: var(--color-action);
+}
+
+/* =========================
+   Logout Section
+========================= */
+
+.logout_section {
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--color-outine);
+    margin-top: auto;
+}
+
+.logout_button {
+    width: 100%;
+    height: 56px;
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    border-radius: 18px;
+    background: rgba(220, 38, 38, 0.06);
+    color: #dc2626;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    margin-top: 22px;
+    font-family: inherit;
+}
+
+.logout_button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #dc2626;
+    border-radius: 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.logout_button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.logout_button:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+.logout_button svg,
+.logout_button span {
+    position: relative;
+    z-index: 1;
+}
+
+.logout_button svg {
+    transition: transform 0.3s ease;
+}
+
+.logout_button:hover {
+    background: #dc2626;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
+    border-color: #dc2626;
+}
+
+.logout_button:hover svg {
+    transform: scale(1.15);
+}
+
+/* دعم الوضع المظلم لزر الخروج */
+html.dark-theme .logout_button {
+    background: rgba(220, 38, 38, 0.12);
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.35);
+}
+
+html.dark-theme .logout_button:hover {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
+    box-shadow: 0 8px 30px rgba(220, 38, 38, 0.4);
+}
+
+/* =========================
+   Footer Info
+========================= */
+
+.sidebar_footer {
+    padding: 16px 22px;
+    border-top: 1px solid var(--color-outine);
+    text-align: center;
+}
+
+.sidebar_footer p {
+    font-size: 12px;
+    color: var(--color-sub-text);
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+.sidebar_footer p:last-child {
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media(max-width: 1100px) {
+    .sidebar {
+        width: 240px;
+    }
+    
+    .sidebar_content {
+        padding: 24px 16px;
+    }
+    
+    .logo_section h2 {
+        font-size: 20px;
+    }
+    
+    .nav_item {
+        height: 50px;
+        border-radius: 16px;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+    
+    .logout_button {
+        height: 50px;
+        font-size: 14px;
+    }
+}
+
+@media(max-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+}
+
+/* =========================
+   RTL Support
+========================= */
+
+[dir="rtl"] .nav_item:hover {
+    transform: translateX(4px);
+}
+
+[dir="rtl"] .active::before {
+    right: auto;
+    left: 0;
+    border-radius: 0 3px 3px 0;
+}
+
+/* =========================
+   Accessibility
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .nav_item,
+    .logout_button {
+        animation: none;
+        transition: none;
+    }
+}
+
+.nav_item:focus-visible,
+.logout_button:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+}

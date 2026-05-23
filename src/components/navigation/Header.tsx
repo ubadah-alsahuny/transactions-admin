@@ -1,58 +1,91 @@
-import styles from '@/styles/navigation/header_and_footer.module.css'
+import styles from '@/styles/navigation/header_and_footer.module.css';
 
-import SyrianLogo from '@/assets/images/svg/Syrian_Government_Logo.svg'
-import {Button} from "@/components/ui/button/Button.tsx";
-import {IoMdNotifications} from "react-icons/io";
-import {MdAccountCircle} from "react-icons/md";
-import {FaMoon} from "react-icons/fa";
-import {AiFillSun} from "react-icons/ai";
+import SyrianLogo from '@/assets/images/svg/Syrian_Government_Logo.svg';
 
-import { toggleTheme } from '@/theme/theme.ts';
-import {useState} from "react";
-import {BsLayoutSidebarInset} from "react-icons/bs";
+import { FaMoon } from 'react-icons/fa';
+import { AiFillSun } from 'react-icons/ai';
+import { MdAdminPanelSettings } from 'react-icons/md';
+
+import { toggleTheme } from '@/theme/theme';
+import { useState } from 'react';
 
 export function Header() {
-    const headerItems = [
-        {id: 'home', label: 'الصفحة الرئيسية'},
-        {id: 'services', label: 'الخدمات الالكترونية'},
-        {id: 'about', label: 'عن الموقع'},
-        {id: 'contact', label: 'تواصل معنا'}
-    ];
 
     const [theme, setTheme] = useState(
-        localStorage.getItem('theme') ?? 'light'
-    )
+        localStorage.getItem('theme')
+        ?? 'light-theme'
+    );
 
     const handleToggleTheme = () => {
-        toggleTheme()
-        setTheme(prev => (prev === 'dark-theme' ? 'light' : 'dark-theme'))
-    }
+
+        toggleTheme();
+
+        setTheme((prev) =>
+            prev === 'dark-theme'
+                ? 'light-theme'
+                : 'dark-theme'
+        );
+    };
 
     return (
-        <header className={styles.header_settings}>
-            <div className={styles.header_items_container}>
-                <div className={styles.toggle_settings}>
-                    <Button variant={'header'}>
-                        <BsLayoutSidebarInset size={22}/>
-                    </Button>
+        <header className={styles.header}>
+
+            <div className={styles.header_container}>
+
+                <div className={styles.logo_section}>
+
+                    <img
+                        src={SyrianLogo}
+                        alt="Syrian Government"
+                        className={styles.logo}
+                    />
+
+                    <div>
+
+                        <h2
+                            className={
+                                styles.platform_title
+                            }
+                        >
+                            منصة إدارة المعاملات الحكومية
+                        </h2>
+
+                        <p
+                            className={
+                                styles.platform_subtitle
+                            }
+                        >
+                            الإدارة المركزية
+                        </p>
+
+                    </div>
+
                 </div>
-                <img src={SyrianLogo} alt="syrian_logo" className={styles.syrian_logo}/>
-                <nav className={`${styles.navigation_header_buttons} ${styles.header_buttons}`}>{headerItems.map((item) => (
-                    <Button variant={'header'} key={item.id}>
-                        {item.label}
-                    </Button>
-                ))}
-                </nav>
-                <div className={styles.left_panel}>
-                    {theme === 'dark-theme'
-                        ?
-                        <AiFillSun size={24} className={`${styles.header_icons} ${styles.theme_icons}`} onClick={handleToggleTheme}/>
-                        :
-                        <FaMoon size={20} className={styles.header_icons + styles.theme_icons} onClick={handleToggleTheme}/>}
-                    <IoMdNotifications size={25} className={styles.header_icons}/>
-                    <MdAccountCircle size={25} className={styles.header_icons}/>
+
+                <div className={styles.actions_section}>
+
+                    <button
+                        className={styles.icon_button}
+                        onClick={
+                            handleToggleTheme
+                        }
+                    >
+
+                        {theme === 'dark-theme'
+                            ?
+                            <AiFillSun size={20}/>
+                            :
+                            <FaMoon size={18}/>
+                        }
+
+                    </button>
+
+                 
+
                 </div>
+
             </div>
+
         </header>
-    )
+    );
 }

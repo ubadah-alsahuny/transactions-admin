@@ -1,120 +1,224 @@
-/* =========================
-   Header CSS
-========================= */
-
-.header_settings{
+.header {
     width: 100%;
-    height: fit-content;
+    background: var(--color-section);
+    border-bottom: 1px solid var(--color-outine);
     position: sticky;
     top: 0;
-    z-index: 999;
-
-    /* 2. The core blur effect on the background behind the element */
-    backdrop-filter: blur(8px) saturate(180%);
-    -webkit-backdrop-filter: blur(8px) saturate(180%);
-
-    border-bottom: 1px solid var(--color-outine);
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
 
-.header_items_container{
-    display: flex !important;
-    margin: 0;
-    gap: 1rem !important;
-    place-items: center;
-}
-
-.navigation_header_buttons{
+.header_container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 32px;
     display: flex;
-    gap: 0.5rem;
-    width: 45%;
-}
-
-.header_icons {
-    color: var(--color-text);
-
-    border-radius: 2rem;
-    corner-shape: squircle;
-
-    transition: all 0.2s ease-in-out;
-}
-
-.header_icons:hover{
-    cursor: pointer;
-    background-color: var(--color-outine);
-    border-radius: 2rem;
-    corner-shape: squircle;
-}
-
-.left_panel{
-    display: flex !important;
-    gap: 1.5rem !important;
-    padding: 0.5rem 0.75rem;
-    margin-right: auto;
-    margin-left: 1rem;
-    place-items: center;
-    border-radius: 2rem;
-    corner-shape: squircle;
-    background-color: var(--color-section);
-}
-
-.syrian_logo{
-    width: 4rem;
-    height: 4rem;
-    margin-right: 1rem;
-    filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(283deg) brightness(var(--color-logo)) contrast(103%);
-}
-
-.toggle_settings{
-    display: none;
+    justify-content: space-between;
+    align-items: center;
 }
 
 /* =========================
-   Footer CSS
+   Logo Section
 ========================= */
 
-.footer_settings{
-    display: grid;
-    place-items: center;
-
-    width: 100%;
-
-    padding: 1.7rem;
-
-    background-color: var(--color-section);
-    border-top: 1px solid var(--color-outine);
+.logo_section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
-.footer_settings h4, .footer_settings h5{
+.logo {
+    width: 64px;
+    height: 64px;
+    filter: brightness(var(--color-logo));
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.platform_title {
+    color: var(--color-accent);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    position: relative;
+}
+
+.platform_subtitle {
+    color: var(--color-sub-text);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* =========================
+   Actions Section
+========================= */
+
+.actions_section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon_button {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-outine);
+    border-radius: 14px;
+    background: var(--color-primary);
     color: var(--color-text);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
 }
 
-@media screen and (max-width: 600px){
-    .navigation_header_buttons{
-        display: none;
+.icon_button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-action);
+    border-radius: 14px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.icon_button:hover {
+    background: var(--color-action);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(66, 129, 119, 0.25);
+    border-color: var(--color-action);
+}
+
+.icon_button:hover::before {
+    opacity: 1;
+}
+
+.icon_button svg {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.4s ease;
+}
+
+.icon_button:hover svg {
+    transform: rotate(360deg);
+}
+
+/* =========================
+   Footer
+========================= */
+
+.footer {
+    background: var(--color-section);
+    border-top: 1px solid var(--color-outine);
+    transition: all 0.3s ease;
+}
+
+.footer_container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 24px 32px;
+    text-align: center;
+}
+
+.footer_container h4 {
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.footer_container h5 {
+    color: var(--color-sub-text);
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.footer_container h5:hover {
+    opacity: 1;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media(max-width: 768px) {
+    .header_container {
+        padding: 12px 20px;
+        flex-direction: column;
+        gap: 16px;
     }
-    .toggle_settings{
-        display: none;
+
+    .logo_section {
+        gap: 12px;
+        text-align: center;
+    }
+
+    .logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .platform_title {
+        font-size: 18px;
+    }
+
+    .platform_subtitle {
+        font-size: 12px;
+    }
+
+    .actions_section {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .icon_button {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+
+    .footer_container {
+        padding: 20px 20px;
+    }
+
+    .footer_container h4 {
+        font-size: 14px;
+    }
+
+    .footer_container h5 {
+        font-size: 12px;
     }
 }
 
-@media screen and (max-width: 750px){
-    .theme_icons{
-        display: none;
+@media(max-width: 480px) {
+    .header_container {
+        padding: 10px 16px;
     }
-    .toggle_settings{
-        display: none;
+
+    .logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .platform_title {
+        font-size: 16px;
+    }
+
+    .icon_button {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
     }
 }
-
-@media screen and (max-width: 680px){
-    .header_buttons{
-        display: none;
-    }
-    .toggle_settings{
-        display: revert;
-    }
-    .syrian_logo{
-        margin-right: 0;
-    }
-}
-

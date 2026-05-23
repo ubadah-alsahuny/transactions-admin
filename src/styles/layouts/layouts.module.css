@@ -1,34 +1,22 @@
 .layouts_container {
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
+    min-height: 100vh;
+
+    background:
+            var(--color-primary);
+
+    transition:
+            background-color .3s ease;
+
+    display: flex;
+    flex-direction: column;
 }
 
-.settings {
-    font-weight: bold;
+.content_wrapper {
+    display: flex;
+    flex: 1;
 }
 
-.title_container {
-    padding-top: 2rem;
-    padding-bottom: 2.5rem;
-
-    display: grid;
-    place-items: center;
-    justify-content: center;
-
-    background-color: var(--color-section);
-    border-bottom: 1px solid var(--color-outine);
-    box-shadow: rgba(0, 0, 0, 0.1) 0 0.27rem 0.7rem;
-}
-
-.title_container > * {
-    width: 72%;
-}
-
-.navLink {
-    text-decoration: none;
-    color: inherit;
-    font-weight: bold;
-    cursor: pointer;
+.page_container {
+    flex: 1;
+    padding: 36px;
 }

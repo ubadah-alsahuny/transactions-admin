@@ -1,0 +1,690 @@
+.dashboard_page {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    direction: rtl;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   Header
+========================= */
+
+.page_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(
+        135deg,
+        rgba(66,129,119,.12),
+        rgba(5,66,57,.08)
+    );
+    border: 1px solid var(--color-outine);
+    border-radius: 34px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page_header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(66,129,119,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: headerGlow 8s ease-in-out infinite;
+}
+
+.page_header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(5,66,57,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: headerGlow 10s ease-in-out infinite reverse;
+}
+
+@keyframes headerGlow {
+    0%, 100% { 
+        transform: translate(0, 0) scale(1); 
+        opacity: 0.8; 
+    }
+    50% { 
+        transform: translate(-20px, -10px) scale(1.1); 
+        opacity: 1; 
+    }
+}
+
+.page_header:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(66,129,119,0.12);
+    border-color: var(--color-action);
+}
+
+/* تعديل مهم: إصلاح تنسيق المحتوى في الهيدر */
+.page_header h1 {
+    font-size: 38px;
+    color: var(--color-text);
+    font-weight: 800;
+    text-align: right;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, var(--color-text), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.page_header p {
+    margin-top: 10px;
+    color: var(--color-sub-text);
+    text-align: right;
+    position: relative;
+    z-index: 1;
+    font-size: 16px;
+}
+
+/* =========================
+   Stats Cards
+========================= */
+
+.stats_grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat_card {
+    background: var(--color-section);
+    border-radius: 30px;
+    padding: 28px;
+    border: 1px solid var(--color-outine);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.04);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.stat_card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-action), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.stat_card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat_card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(66,129,119,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.stat_card:hover::after {
+    opacity: 1;
+}
+
+.stat_card:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+        0 20px 45px rgba(0,0,0,.1),
+        0 0 0 2px rgba(66,129,119,0.1);
+}
+
+.stat_icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 24px;
+    background: rgba(66,129,119,.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-action);
+    flex-shrink: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.stat_card:hover .stat_icon {
+    transform: scale(1.1) rotate(-5deg);
+    background: rgba(66,129,119,.2);
+    box-shadow: 0 8px 25px rgba(66,129,119,0.15);
+}
+
+/* تعديل مهم: تنسيق المعلومات داخل stat_card */
+.stat_card > div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.stat_card h3 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--color-text);
+    text-align: right;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+}
+
+.stat_card:hover h3 {
+    color: var(--color-action);
+    transform: scale(1.05);
+}
+
+.stat_card p {
+    margin-top: 6px;
+    color: var(--color-sub-text);
+    text-align: right;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   Main Grid
+========================= */
+
+.content_grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* =========================
+   Table Card
+========================= */
+
+.table_card,
+.quick_actions {
+    background: var(--color-section);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid var(--color-outine);
+    box-shadow: 0 10px 30px rgba(0,0,0,.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.table_card:hover {
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+    border-color: var(--color-accent);
+}
+
+.card_header {
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card_header h2,
+.quick_actions h2 {
+    font-size: 24px;
+    color: var(--color-text);
+    text-align: right;
+    position: relative;
+    display: inline-block;
+    margin: 0;
+}
+
+.card_header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-action), transparent);
+    border-radius: 2px;
+}
+
+/* =========================
+   Table - الإصلاحات المهمة
+========================= */
+
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    /* إزالة table-layout: fixed للسماح بمرونة الأعمدة */
+}
+
+.table thead {
+    background: linear-gradient(135deg, rgba(66,129,119,.12), rgba(66,129,119,.06));
+}
+
+/* تعديل مهم: تنسيق موحد لجميع الخلايا */
+.table th,
+.table td {
+    padding: 22px 18px;
+    text-align: center;
+    vertical-align: middle;
+    color: var(--color-text);
+}
+
+.table th {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, rgba(66,129,119,.12), rgba(66,129,119,.06));
+}
+
+/* زوايا دائرية للرأس */
+.table thead tr:first-child th:first-child {
+    border-top-right-radius: 16px;
+}
+
+.table thead tr:first-child th:last-child {
+    border-top-left-radius: 16px;
+}
+
+.table td {
+    border-top: 1px solid var(--color-outine);
+    transition: all 0.3s ease;
+}
+
+/* الإصلاح الأساسي: تنسيق صف "لا توجد طلبات" */
+.table tbody tr.empty-row td {
+    padding: 50px 18px;
+    text-align: center;
+    color: var(--color-sub-text);
+    font-size: 16px;
+    opacity: 0.8;
+    background: rgba(66,129,119,0.02);
+}
+
+/* تأثير على صفوف البيانات */
+.table tbody tr:not(.empty-row) {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.table tbody tr:not(.empty-row)::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--color-action);
+    border-radius: 0 3px 3px 0;
+    transition: height 0.3s ease;
+}
+
+.table tbody tr:not(.empty-row):hover {
+    background: rgba(66,129,119,.06);
+    transform: translateX(-5px);
+}
+
+.table tbody tr:not(.empty-row):hover::before {
+    height: 60%;
+}
+
+.table tbody tr:not(.empty-row):hover td {
+    color: var(--color-accent);
+}
+
+/* ضمان عرض الأعمدة بشكل متساوي عند وجود بيانات */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+    width: 70%;
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+    width: 30%;
+}
+
+/* =========================
+   Badge
+========================= */
+
+.badge {
+    background: rgba(66,129,119,.15);
+    color: var(--color-action);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(66,129,119,0.2);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--color-action);
+    border-radius: 50%;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(66,129,119,0.4); 
+    }
+    50% { 
+        box-shadow: 0 0 0 8px rgba(66,129,119,0); 
+    }
+}
+
+.badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(66,129,119,0.2);
+    background: rgba(66,129,119,.25);
+}
+
+/* =========================
+   Quick Actions
+========================= */
+
+.quick_actions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.quick_actions::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(66,129,119,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.quick_actions h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+}
+
+.quick_actions h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    width: 40%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-action), transparent);
+    border-radius: 2px;
+}
+
+.quick_actions button {
+    height: 58px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--color-action), #054239);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.quick_actions button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.quick_actions button::after {
+    content: '←';
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.quick_actions button:hover::before {
+    left: 100%;
+}
+
+.quick_actions button:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 15px 35px rgba(66,129,119,0.3),
+        0 5px 15px rgba(5,66,57,0.2);
+}
+
+.quick_actions button:hover::after {
+    transform: translateX(-5px);
+}
+
+.quick_actions button:active {
+    transform: translateY(-2px);
+}
+
+/* تأثيرات مختلفة لكل زر */
+.quick_actions button:nth-child(2) {
+    background: linear-gradient(135deg, #0f5132, #054239);
+}
+
+.quick_actions button:nth-child(3) {
+    background: linear-gradient(135deg, #1a6b4a, #0f5132);
+}
+
+.quick_actions button:nth-child(4) {
+    background: linear-gradient(135deg, #25855a, #1a6b4a);
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media(max-width: 1400px) {
+    .stats_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 1200px) {
+    .stats_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content_grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page_header {
+        padding: 30px;
+    }
+    
+    .page_header h1 {
+        font-size: 32px;
+    }
+}
+
+@media(max-width: 768px) {
+    .dashboard_page {
+        gap: 24px;
+    }
+    
+    .page_header {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+        padding: 24px;
+    }
+    
+    .page_header h1,
+    .page_header p {
+        text-align: center;
+    }
+    
+    .stats_grid {
+        gap: 16px;
+    }
+    
+    .stat_card {
+        padding: 20px;
+    }
+    
+    .stat_icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+    }
+    
+    .stat_card h3 {
+        font-size: 24px;
+    }
+    
+    .table_card,
+    .quick_actions {
+        padding: 20px;
+        border-radius: 24px;
+    }
+    
+    .table th,
+    .table td {
+        padding: 14px 10px;
+        font-size: 13px;
+    }
+    
+    /* تحسين عرض الجدول على الموبايل */
+    .table th:nth-child(1),
+    .table td:nth-child(1) {
+        width: 60%;
+    }
+
+    .table th:nth-child(2),
+    .table td:nth-child(2) {
+        width: 40%;
+    }
+}
+
+@media(max-width: 480px) {
+    .stats_grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page_header {
+        padding: 20px;
+        border-radius: 24px;
+    }
+    
+    .page_header h1 {
+        font-size: 24px;
+    }
+    
+    .stat_card {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .stat_card h3,
+    .stat_card p {
+        text-align: center;
+    }
+    
+    .quick_actions button {
+        height: 50px;
+        font-size: 14px;
+    }
+    
+    .badge {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+}
+
+/* تحسينات للطباعة */
+@media print {
+    .dashboard_page {
+        background: white;
+    }
+    
+    .quick_actions {
+        display: none;
+    }
+    
+    .stat_card {
+        break-inside: avoid;
+    }
+}
