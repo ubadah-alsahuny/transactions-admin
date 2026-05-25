@@ -8,6 +8,7 @@ import {
     MdCalendarMonth,
     MdDelete,
     MdDescription,
+     MdEmail,
 } from 'react-icons/md';
 
 import { getInstitutionDetails, deleteInstitution } from '@/services/institutions.service';
@@ -23,6 +24,8 @@ type InstitutionData = {
     created_at: string;
     sections_count: number;
     employees_count: number;
+    manager_email?: string;
+    co_manager_email?: string;
 };
 
 export default function InstitutionDetails() {
@@ -156,6 +159,30 @@ export default function InstitutionDetails() {
                                     <h4>{new Date(institution.created_at).toLocaleDateString('ar-SY')}</h4>
                                 </div>
                             </div>
+
+                            {institution.manager_email && (
+    <div className={styles.info_item}>
+        <MdEmail size={22}/>
+        <div>
+            <p>حساب المدير</p>
+            <h4>
+                {institution.manager_email}
+            </h4>
+        </div>
+    </div>
+)}
+
+{institution.co_manager_email && (
+    <div className={styles.info_item}>
+        <MdEmail size={22}/>
+        <div>
+            <p>حساب المدير المساعد</p>
+            <h4>
+                {institution.co_manager_email}
+            </h4>
+        </div>
+    </div>
+)}
 
                         </div>
 
