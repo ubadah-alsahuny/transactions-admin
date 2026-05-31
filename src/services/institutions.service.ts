@@ -17,6 +17,10 @@ export type InstitutionDetails = {
     created_at: string;
     sections_count: number;
     employees_count: number;
+    manager_id?: string;
+    manager_email?: string;
+    co_manager_id?: string;
+    co_manager_email?: string;
 };
 
 export async function listInstitutions(status?: string, page = 1, limit = 50) {
@@ -33,5 +37,17 @@ export async function getInstitutionDetails(id: string) {
 
 export async function deleteInstitution(id: string) {
     const response = await api.delete(`/super-admin/institutions/${id}`);
+    return response.data;
+}
+
+export async function changeManagerPassword(
+    userId: string,
+    newPassword: string,
+    confirmPassword: string
+) {
+    const response = await api.patch(`/super-admin/users/${userId}/change-password`, {
+        newPassword,
+        confirmPassword,
+    });
     return response.data;
 }

@@ -8,12 +8,14 @@ import {
     MdCalendarMonth,
     MdDelete,
     MdDescription,
-     MdEmail,
+    MdEmail,
+    MdLock,
 } from 'react-icons/md';
 
-import { getInstitutionDetails, deleteInstitution } from '@/services/institutions.service';
+import { getInstitutionDetails, deleteInstitution, changeManagerPassword } from '@/services/institutions.service';
 import { mapInstitutionStatus } from '@/utils/statusMapping';
 import { ConfirmationModal } from '@/components/ui/modal/ConfirmationModal';
+import { PasswordModal } from '@/components/ui/modal/PasswordModal';
 
 type InstitutionData = {
     id: string;
@@ -24,7 +26,9 @@ type InstitutionData = {
     created_at: string;
     sections_count: number;
     employees_count: number;
+    manager_id?: string;
     manager_email?: string;
+    co_manager_id?: string;
     co_manager_email?: string;
 };
 
@@ -36,6 +40,8 @@ export default function InstitutionDetails() {
     const [institution, setInstitution] = useState<InstitutionData | null>(null);
     const [loading, setLoading] = useState(true);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [showPasswordModal, setShowPasswordModal] = useState<'manager' | 'co_manager' | null>(null);
+    const [passwordLoading, setPasswordLoading] = useState(false);
 
     useEffect(() => {
         let ignore = false;
@@ -70,16 +76,40 @@ export default function InstitutionDetails() {
         try {
             await deleteInstitution(institution.id);
             alert('تم حذف المؤسسة بنجاح');
-            navigate('admin/institutions');
+            navigate('/admin/institutions');
         } catch (err: any) {
             alert(err?.response?.data?.error || 'فشل حذف المؤسسة');
             setShowDeleteModal(false);
         }
     }
 
+    async function handleChangePassword(password: string, passwordConfirmation: string) {
+        if (!institution || !showPasswordModal) return;
+
+        const userId = showPasswordModal === 'manager'
+            ? institution.manager_id
+            : institution.co_manager_id;
+
+        if (!userId) {
+            alert('معرف المستخدم غير متوفر');
+            return;
+        }
+
+        try {
+            setPasswordLoading(true);
+            await changeManagerPassword(userId, password, passwordConfirmation);
+            alert('تم تغيير كلمة المرور بنجاح');
+            setShowPasswordModal(null);
+        } catch (err: any) {
+            alert(err?.response?.data?.error || 'فشل تغيير كلمة المرور');
+        } finally {
+            setPasswordLoading(false);
+        }
+    }
+
     if (loading) {
         return (
-            <div className={styles.page_container} style={{ textAlign: 'center', padding: '3rem' }}>
+            <div className={styles.loading_container}>
                 جاري التحميل...
             </div>
         );
@@ -161,28 +191,24 @@ export default function InstitutionDetails() {
                             </div>
 
                             {institution.manager_email && (
-    <div className={styles.info_item}>
-        <MdEmail size={22}/>
-        <div>
-            <p>حساب المدير</p>
-            <h4>
-                {institution.manager_email}
-            </h4>
-        </div>
-    </div>
-)}
+                                <div className={styles.info_item}>
+                                    <MdEmail size={22}/>
+                                    <div>
+                                        <p>حساب المدير</p>
+                                        <h4>{institution.manager_email}</h4>
+                                    </div>
+                                </div>
+                            )}
 
-{institution.co_manager_email && (
-    <div className={styles.info_item}>
-        <MdEmail size={22}/>
-        <div>
-            <p>حساب المدير المساعد</p>
-            <h4>
-                {institution.co_manager_email}
-            </h4>
-        </div>
-    </div>
-)}
+                            {institution.co_manager_email && (
+                                <div className={styles.info_item}>
+                                    <MdEmail size={22}/>
+                                    <div>
+                                        <p>حساب المدير المساعد</p>
+                                        <h4>{institution.co_manager_email}</h4>
+                                    </div>
+                                </div>
+                            )}
 
                         </div>
 
@@ -193,6 +219,26 @@ export default function InstitutionDetails() {
                         <h3>
                             إجراءات الإدارة
                         </h3>
+
+                        {institution.manager_id && (
+                            <button
+                                className={styles.change_password_btn}
+                                onClick={() => setShowPasswordModal('manager')}
+                            >
+                                <MdLock size={20}/>
+                                تغيير كلمة سر المدير
+                            </button>
+                        )}
+
+                        {institution.co_manager_id && (
+                            <button
+                                className={styles.change_password_btn}
+                                onClick={() => setShowPasswordModal('co_manager')}
+                            >
+                                <MdLock size={20}/>
+                                تغيير كلمة سر المدير المساعد
+                            </button>
+                        )}
 
                         <button
                             className={styles.delete_btn}
@@ -215,6 +261,14 @@ export default function InstitutionDetails() {
                 cancelText="إلغاء"
                 onClose={() => setShowDeleteModal(false)}
                 onConfirm={handleDelete}
+            />
+
+            <PasswordModal
+                isOpen={showPasswordModal !== null}
+                title={showPasswordModal === 'manager' ? 'تغيير كلمة سر المدير' : 'تغيير كلمة سر المدير المساعد'}
+                onClose={() => setShowPasswordModal(null)}
+                onConfirm={handleChangePassword}
+                loading={passwordLoading}
             />
         </>
     );

@@ -326,23 +326,6 @@
     left: 100%;
 }
 
-.delete_btn {
-    background: rgba(220, 38, 38, 0.1);
-    color: #dc2626;
-    border: 1px solid rgba(220, 38, 38, 0.2);
-}
-
-.delete_btn:hover {
-    background: #dc2626;
-    color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
-}
-
-.delete_btn:active {
-    transform: translateY(-1px);
-}
-
 /* تأثير ripple */
 .actions_card button::after {
     content: '';
@@ -360,6 +343,56 @@
 .actions_card button:active::after {
     width: 200px;
     height: 200px;
+}
+
+/* =========================
+   Change Password Button
+========================= */
+
+.change_password_btn {
+    background: var(--color-primary) !important;
+    color: var(--color-text) !important;
+    border: 1px solid var(--color-outine) !important;
+}
+
+.change_password_btn:hover {
+    background: var(--color-action) !important;
+    color: white !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 25px rgba(66, 129, 119, 0.3) !important;
+    border-color: var(--color-action) !important;
+}
+
+.change_password_btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* =========================
+   Delete Button
+========================= */
+
+.delete_btn {
+    background: rgba(220, 38, 38, 0.08) !important;
+    color: #dc2626 !important;
+    border: 1px solid rgba(220, 38, 38, 0.2) !important;
+}
+
+html.dark-theme .delete_btn {
+    background: rgba(220, 38, 38, 0.12) !important;
+    color: #f87171 !important;
+    border-color: rgba(248, 113, 113, 0.35) !important;
+}
+
+.delete_btn:hover {
+    background: #dc2626 !important;
+    color: white !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3) !important;
+    border-color: #dc2626 !important;
+}
+
+.delete_btn:active {
+    transform: translateY(-1px) !important;
 }
 
 /* =========================
