@@ -91,7 +91,6 @@
     border-color: var(--color-action);
 }
 
-/* تعديل مهم: إصلاح تنسيق المحتوى في الهيدر */
 .page_header h1 {
     font-size: 38px;
     color: var(--color-text);
@@ -209,7 +208,6 @@
     box-shadow: 0 8px 25px rgba(66,129,119,0.15);
 }
 
-/* تعديل مهم: تنسيق المعلومات داخل stat_card */
 .stat_card > div:last-child {
     flex: 1;
     min-width: 0;
@@ -300,104 +298,72 @@
 }
 
 /* =========================
-   Table - الإصلاحات المهمة
+   Table - إصلاح كامل
 ========================= */
 
 .table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    /* إزالة table-layout: fixed للسماح بمرونة الأعمدة */
+    border-collapse: collapse;
 }
 
 .table thead {
     background: linear-gradient(135deg, rgba(66,129,119,.12), rgba(66,129,119,.06));
 }
 
-/* تعديل مهم: تنسيق موحد لجميع الخلايا */
-.table th,
-.table td {
+.table thead th {
     padding: 22px 18px;
-    text-align: center;
+    text-align: right;
     vertical-align: middle;
     color: var(--color-text);
-}
-
-.table th {
     font-size: 14px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    background: linear-gradient(135deg, rgba(66,129,119,.12), rgba(66,129,119,.06));
+    white-space: nowrap;
 }
 
-/* زوايا دائرية للرأس */
-.table thead tr:first-child th:first-child {
+.table thead th:last-child {
+    text-align: center;
+}
+
+.table thead tr th:first-child {
     border-top-right-radius: 16px;
 }
 
-.table thead tr:first-child th:last-child {
+.table thead tr th:last-child {
     border-top-left-radius: 16px;
 }
 
-.table td {
+.table tbody td {
+    padding: 22px 18px;
+    vertical-align: middle;
+    color: var(--color-text);
     border-top: 1px solid var(--color-outine);
     transition: all 0.3s ease;
+    text-align: right;
 }
 
-/* الإصلاح الأساسي: تنسيق صف "لا توجد طلبات" */
-.table tbody tr.empty-row td {
-    padding: 50px 18px;
+.table tbody td:last-child {
     text-align: center;
-    color: var(--color-sub-text);
+}
+
+.table tbody tr {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.table tbody tr:hover {
+    background: rgba(66,129,119,.06);
+}
+
+/* صف "لا توجد طلبات" */
+.table tbody tr td[colspan] {
+    text-align: center !important;
+    padding: 50px 18px !important;
+    color: var(--color-sub-text) !important;
     font-size: 16px;
     opacity: 0.8;
     background: rgba(66,129,119,0.02);
 }
-
-/* تأثير على صفوف البيانات */
-.table tbody tr:not(.empty-row) {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-}
-
-.table tbody tr:not(.empty-row)::before {
-    content: '';
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 0;
-    background: var(--color-action);
-    border-radius: 0 3px 3px 0;
-    transition: height 0.3s ease;
-}
-
-.table tbody tr:not(.empty-row):hover {
-    background: rgba(66,129,119,.06);
-    transform: translateX(-5px);
-}
-
-.table tbody tr:not(.empty-row):hover::before {
-    height: 60%;
-}
-
-.table tbody tr:not(.empty-row):hover td {
-    color: var(--color-accent);
-}
-
-/* ضمان عرض الأعمدة بشكل متساوي عند وجود بيانات */
-.table th:nth-child(1),
-.table td:nth-child(1) {
-    width: 70%;
-}
-
-.table th:nth-child(2),
-.table td:nth-child(2) {
-    width: 30%;
-}
-
 /* =========================
    Badge
 ========================= */
@@ -487,7 +453,7 @@
     height: 58px;
     border: none;
     border-radius: 20px;
-    background: linear-gradient(135deg, var(--color-action), #054239);
+    background: var(--color-action);
     color: white;
     font-size: 15px;
     font-weight: 700;
@@ -500,6 +466,7 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
 }
 
 .quick_actions button::before {
@@ -513,12 +480,6 @@
     transition: left 0.5s ease;
 }
 
-.quick_actions button::after {
-    content: '←';
-    font-size: 18px;
-    transition: transform 0.3s ease;
-}
-
 .quick_actions button:hover::before {
     left: 100%;
 }
@@ -530,25 +491,8 @@
         0 5px 15px rgba(5,66,57,0.2);
 }
 
-.quick_actions button:hover::after {
-    transform: translateX(-5px);
-}
-
 .quick_actions button:active {
     transform: translateY(-2px);
-}
-
-/* تأثيرات مختلفة لكل زر */
-.quick_actions button:nth-child(2) {
-    background: linear-gradient(135deg, #0f5132, #054239);
-}
-
-.quick_actions button:nth-child(3) {
-    background: linear-gradient(135deg, #1a6b4a, #0f5132);
-}
-
-.quick_actions button:nth-child(4) {
-    background: linear-gradient(135deg, #25855a, #1a6b4a);
 }
 
 /* =========================
@@ -624,17 +568,6 @@
     .table td {
         padding: 14px 10px;
         font-size: 13px;
-    }
-    
-    /* تحسين عرض الجدول على الموبايل */
-    .table th:nth-child(1),
-    .table td:nth-child(1) {
-        width: 60%;
-    }
-
-    .table th:nth-child(2),
-    .table td:nth-child(2) {
-        width: 40%;
     }
 }
 

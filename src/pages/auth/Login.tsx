@@ -55,7 +55,7 @@ export default function Login() {
 
             const response =
                 await api.post(
-                    '/auth/login',
+                    '/super-admin/login',
                     {
                         email,
                         password
