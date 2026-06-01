@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import AdminLayout from '@/layouts/AdminLayout';
 import InstitutionRequestDetails from '@/pages/admin/InstitutionRequestDetails';
@@ -14,67 +16,49 @@ import LandingPage from '@/pages/public/Landing';
 function App() {
     return (
         <BrowserRouter>
+            <ToastContainer 
+                position="top-center"
+                autoClose={1500}
+                hideProgressBar={false}
+                newestOnTop={false}
+                closeOnClick
+                rtl={true}
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="colored"
+                limit={3}
+            />
+            
             <Routes>
-
-                <Route
-    path="/"
-    element={<LandingPage />}
-/>
+                <Route path="/" element={<LandingPage />} />
 
                 {/* Auth */}
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
+                <Route path="/login" element={<Login />} />
 
                 {/* Public Registration */}
-                <Route
-                    path="/register"
-                    element={<InstitutionRegistration />}
-                />
+                <Route path="/register" element={<InstitutionRegistration />} />
 
                 {/* Admin */}
-                <Route
-                    path="/admin"
-                    element={<AdminLayout />}
-                >
+                <Route path="/admin" element={<AdminLayout />}>
                     {/* Dashboard */}
-                    <Route
-                        index
-                        element={<Dashboard />}
-                    />
+                    <Route index element={<Dashboard />} />
 
                     {/* Institution Requests */}
-                    <Route
-                        path="institution-requests"
-                        element={<InstitutionRequests />}
-                    />
+                    <Route path="institution-requests" element={<InstitutionRequests />} />
 
                     {/* Institution Request Details */}
-                    <Route
-                        path="institution-requests/:id"
-                        element={<InstitutionRequestDetails />}
-                    />
+                    <Route path="institution-requests/:id" element={<InstitutionRequestDetails />} />
 
                     {/* Institutions Management */}
-                    <Route
-                        path="institutions"
-                        element={<Institutions />}
-                    />
+                    <Route path="institutions" element={<Institutions />} />
 
                     {/* Institution Details */}
-                    <Route
-                        path="institutions/:id"
-                        element={<InstitutionDetails />}
-                    />
+                    <Route path="institutions/:id" element={<InstitutionDetails />} />
 
                     {/* Account */}
-                    <Route
-                        path="account"
-                        element={<AccountPage />}
-                    />
+                    <Route path="account" element={<AccountPage />} />
                 </Route>
-
             </Routes>
         </BrowserRouter>
     );

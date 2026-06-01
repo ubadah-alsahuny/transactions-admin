@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import styles from '@/styles/admin/institutionDetails.module.css';
 
 import {
@@ -54,7 +55,7 @@ export default function InstitutionDetails() {
                 setInstitution(res.data);
             } catch {
                 if (!ignore) {
-                    alert('فشل تحميل تفاصيل المؤسسة');
+                    toast.error('فشل تحميل تفاصيل المؤسسة');
                     navigate('/admin/institutions');
                 }
             } finally {
@@ -75,10 +76,10 @@ export default function InstitutionDetails() {
         if (!institution) return;
         try {
             await deleteInstitution(institution.id);
-            alert('تم حذف المؤسسة بنجاح');
+            toast.success('تم حذف المؤسسة بنجاح');
             navigate('/admin/institutions');
         } catch (err: any) {
-            alert(err?.response?.data?.error || 'فشل حذف المؤسسة');
+            toast.error(err?.response?.data?.error || 'فشل حذف المؤسسة');
             setShowDeleteModal(false);
         }
     }
@@ -91,17 +92,20 @@ export default function InstitutionDetails() {
             : institution.co_manager_id;
 
         if (!userId) {
-            alert('معرف المستخدم غير متوفر');
+            toast.error('معرف المستخدم غير متوفر');
             return;
         }
 
         try {
             setPasswordLoading(true);
             await changeManagerPassword(userId, password, passwordConfirmation);
-            alert('تم تغيير كلمة المرور بنجاح');
+            
+            const userType = showPasswordModal === 'manager' ? 'المدير' : 'المدير المساعد';
+            toast.success(`تم تغيير كلمة مرور ${userType} بنجاح`);
+            
             setShowPasswordModal(null);
         } catch (err: any) {
-            alert(err?.response?.data?.error || 'فشل تغيير كلمة المرور');
+            toast.error(err?.response?.data?.error || 'فشل تغيير كلمة المرور');
         } finally {
             setPasswordLoading(false);
         }
