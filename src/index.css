@@ -15,34 +15,26 @@
 /* =========================
    Global Reset
    ========================= */
-html{
+html {
     scroll-behavior: smooth;
+    font-size: 14px; /* يصغر الموقع بنسبة 12.5% على جميع الشاشات */
 }
 
 * {
     box-sizing: border-box;
 }
 
-:root{
+:root {
     --font-main: 'SyrianFont', sans-serif;
 }
 
 body {
     margin: 0;
-
-    font-family:
-            var(--font-main),
-            sans-serif;
-
-    background-color:
-            var(--color-primary);
-
-    color:
-            var(--color-text);
-
-    transition:
-            background-color .3s ease,
-            color .3s ease;
+    font-family: var(--font-main), sans-serif;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    transition: background-color .3s ease, color .3s ease;
+    min-height: 100vh;
 }
 
 /* =========================
@@ -53,7 +45,6 @@ h1, h2, h3, h4, h5, h6 {
     padding: 0;
     color: var(--color-text);
     font-weight: normal;
-
     justify-self: center;
     text-align: center;
 }
@@ -62,7 +53,6 @@ p {
     margin: 0;
     padding: 0;
     color: var(--color-sub-text);
-
     text-align: center;
 }
 
@@ -77,7 +67,6 @@ button {
     cursor: pointer;
     display: flex;
     gap: 0.5rem;
-
     place-items: center;
     border-radius: 2rem;
     corner-shape: squircle;
@@ -123,11 +112,9 @@ button[data-variant="danger"]:hover {
 /* =========================
    Card button + hover effect
    ========================= */
-
 button[data-variant="card"] {
     color: var(--color-text);
     background-color: transparent;
-
     transition: all 0.2s ease-in-out;
 }
 
@@ -138,7 +125,6 @@ button[data-variant="card"]:hover {
 /* =========================
    Header button + hover effect
    ========================= */
-
 button[data-variant="header"] {
     position: relative;
     color: var(--color-text);
@@ -155,7 +141,6 @@ button[data-variant="header"]::after {
     inset: 0;
     border: 1px solid var(--color-text);
     border-radius: inherit;
-
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -171,12 +156,11 @@ button[data-variant="header"]:hover::after {
    ========================= */
 input, select {
     padding: 0.5rem;
-    /*border: 1px solid var(--border-default);*/
-    /*background-color: var(--bg-surface);*/
-    /*color: var(--text-primary);*/
 }
 
-/* تنسيق Toastify */
+/* =========================
+   Toastify Custom Styles
+   ========================= */
 .Toastify__toast {
     font-family: var(--font-main), sans-serif !important;
     border-radius: 16px !important;
@@ -210,12 +194,18 @@ input, select {
 /* =========================
    Scrollbar settings
    ========================= */
-html, body{
+html, body {
     &::-webkit-scrollbar {
         display: none;
     }
-
     scrollbar-width: none;
-
     -ms-overflow-style: none;
+}
+
+/* =========================
+   Fix for layout
+   ========================= */
+#root {
+    min-height: 100vh;
+    width: 100%;
 }
