@@ -9,12 +9,12 @@ export type InstitutionRequest = {
     created_at: string;
 };
 
-type Pagination = {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-};
+// type Pagination = {
+//     page: number;
+//     limit: number;
+//     total: number;
+//     totalPages: number;
+// };
 
 export async function listRequests(page = 1, limit = 20) {
     const response = await api.get('/super-admin/institution-requests', {

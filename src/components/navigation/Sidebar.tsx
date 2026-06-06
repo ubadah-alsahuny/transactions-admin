@@ -4,7 +4,6 @@ import {
     MdDashboard,
     MdBusiness,
     MdPendingActions,
-    MdAccountCircle,
     MdLogout
 } from 'react-icons/md';
 

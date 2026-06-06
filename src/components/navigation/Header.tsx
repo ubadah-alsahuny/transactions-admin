@@ -4,7 +4,7 @@ import SyrianLogo from '@/assets/images/svg/Syrian_Government_Logo.svg';
 
 import { FaMoon } from 'react-icons/fa';
 import { AiFillSun } from 'react-icons/ai';
-import { MdAdminPanelSettings } from 'react-icons/md';
+// import { MdAdminPanelSettings } from 'react-icons/md';
 
 import { toggleTheme } from '@/theme/theme';
 import { useState } from 'react';
