@@ -8,6 +8,8 @@ type ConfirmationModalProps = {
     cancelText?: string;
     onConfirm: () => void;
     onClose: () => void;
+    loading?: boolean;
+    variant?: 'default' | 'danger';
 };
 
 export function ConfirmationModal({
@@ -17,15 +19,17 @@ export function ConfirmationModal({
     confirmText = 'تأكيد',
     cancelText = 'إلغاء',
     onConfirm,
-    onClose
+    onClose,
+    loading = false,
+    variant = 'default',
 }: ConfirmationModalProps) {
 
     if (!isOpen) return null;
 
     return (
-        <div className={styles.overlay}>
+        <div className={styles.overlay} onClick={onClose}>
 
-            <div className={styles.modal}>
+            <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
 
                 <h2>
                     {title}
@@ -40,15 +44,17 @@ export function ConfirmationModal({
                     <button
                         className={styles.cancel_btn}
                         onClick={onClose}
+                        disabled={loading}
                     >
                         {cancelText}
                     </button>
 
                     <button
-                        className={styles.confirm_btn}
+                        className={`${styles.confirm_btn} ${variant === 'danger' ? styles.danger_btn : ''}`}
                         onClick={onConfirm}
+                        disabled={loading}
                     >
-                        {confirmText}
+                        {loading ? 'جاري التنفيذ...' : confirmText}
                     </button>
 
                 </div>

@@ -1,14 +1,9 @@
 import { useState, useEffect } from 'react';
 import styles from '@/styles/admin/institutionRequests.module.css';
-
-import {
-    MdCheckCircle,
-    MdCancel,
-    MdVisibility,
-} from 'react-icons/md';
+import { MdVisibility } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 
-import { listRequests, approveRequest, rejectRequest } from '@/services/institutionRequests.service';
+import { listRequests } from '@/services/institutionRequests.service';
 import { mapInstitutionStatus } from '@/utils/statusMapping';
 
 export default function InstitutionRequests() {
@@ -20,7 +15,6 @@ export default function InstitutionRequests() {
     >([]);
 
     const [loading, setLoading] = useState(true);
-    const [actionLoading, setActionLoading] = useState<string | null>(null);
 
     useEffect(() => {
         let ignore = false;
@@ -49,30 +43,6 @@ export default function InstitutionRequests() {
         };
     }, []);
 
-    async function handleApprove(id: string) {
-        setActionLoading(id);
-        try {
-            await approveRequest(id);
-            setRequests(prev => prev.filter(r => r.id !== id));
-        } catch (err: any) {
-            alert(err?.response?.data?.error || 'فشل الموافقة على الطلب');
-        } finally {
-            setActionLoading(null);
-        }
-    }
-
-    async function handleReject(id: string) {
-        setActionLoading(id);
-        try {
-            await rejectRequest(id);
-            setRequests(prev => prev.filter(r => r.id !== id));
-        } catch (err: any) {
-            alert(err?.response?.data?.error || 'فشل رفض الطلب');
-        } finally {
-            setActionLoading(null);
-        }
-    }
-
     return (
         <div className={styles.page_container}>
 
@@ -88,7 +58,7 @@ export default function InstitutionRequests() {
                 </div>
 
                 <div className={styles.header_icon}>
-                    <MdCheckCircle size={34}/>
+                    <MdVisibility size={34}/>
                 </div>
             </div>
 
@@ -105,10 +75,10 @@ export default function InstitutionRequests() {
                 <div className={styles.table_wrapper}>
                     <table className={styles.table}>
                         <colgroup>
-                            <col style={{ width: '30%' }} />
-                            <col style={{ width: '20%' }} />
-                            <col style={{ width: '20%' }} />
-                            <col style={{ width: '30%' }} />
+                            <col style={{ width: '35%' }} />
+                            <col style={{ width: '25%' }} />
+                            <col style={{ width: '25%' }} />
+                            <col style={{ width: '15%' }} />
                         </colgroup>
 
                         <thead>
@@ -159,24 +129,9 @@ export default function InstitutionRequests() {
                                             onClick={() =>
                                                 navigate(`/admin/institution-requests/${request.id}`)
                                             }
+                                            title="عرض التفاصيل"
                                         >
                                             <MdVisibility size={20}/>
-                                        </button>
-
-                                        <button
-                                            className={styles.approve_btn}
-                                            onClick={() => handleApprove(request.id)}
-                                            disabled={actionLoading === request.id}
-                                        >
-                                            <MdCheckCircle size={20}/>
-                                        </button>
-
-                                        <button
-                                            className={styles.reject_btn}
-                                            onClick={() => handleReject(request.id)}
-                                            disabled={actionLoading === request.id}
-                                        >
-                                            <MdCancel size={20}/>
                                         </button>
 
                                     </div>

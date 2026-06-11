@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import styles from '@/styles/admin/institutionRequestDetails.module.css';
 
 import {
@@ -12,6 +13,7 @@ import {
 
 import { getRequestDetails, approveRequest, rejectRequest } from '@/services/institutionRequests.service';
 import { mapInstitutionStatus } from '@/utils/statusMapping';
+import { ConfirmationModal } from '@/components/ui/modal/ConfirmationModal';
 
 type RequestData = {
     id: string;
@@ -30,6 +32,7 @@ export default function InstitutionRequestDetails() {
     const [request, setRequest] = useState<RequestData | null>(null);
     const [loading, setLoading] = useState(true);
     const [actionLoading, setActionLoading] = useState(false);
+    const [confirmAction, setConfirmAction] = useState<'approve' | 'reject' | null>(null);
 
     useEffect(() => {
         let ignore = false;
@@ -42,7 +45,7 @@ export default function InstitutionRequestDetails() {
                 setRequest(res.data);
             } catch {
                 if (!ignore) {
-                    alert('فشل تحميل تفاصيل الطلب');
+                    toast.error('فشل تحميل تفاصيل الطلب');
                     navigate('/admin/institution-requests');
                 }
             } finally {
@@ -64,12 +67,13 @@ export default function InstitutionRequestDetails() {
         setActionLoading(true);
         try {
             await approveRequest(request.id);
-            alert('تم قبول الطلب بنجاح');
-            navigate('/admin/institution-requests');
+            toast.success('تم قبول طلب المؤسسة بنجاح');
+            navigate('/admin/institution-requests', { replace: true });
         } catch (err: any) {
-            alert(err?.response?.data?.error || 'فشل قبول الطلب');
+            toast.error(err?.response?.data?.error || 'فشل قبول الطلب');
         } finally {
             setActionLoading(false);
+            setConfirmAction(null);
         }
     }
 
@@ -78,18 +82,19 @@ export default function InstitutionRequestDetails() {
         setActionLoading(true);
         try {
             await rejectRequest(request.id);
-            alert('تم رفض الطلب');
-            navigate('/admin/institution-requests');
+            toast.error('تم رفض طلب المؤسسة وحذفه');
+            navigate('/admin/institution-requests', { replace: true });
         } catch (err: any) {
-            alert(err?.response?.data?.error || 'فشل رفض الطلب');
+            toast.error(err?.response?.data?.error || 'فشل رفض الطلب');
         } finally {
             setActionLoading(false);
+            setConfirmAction(null);
         }
     }
 
     if (loading) {
         return (
-            <div className={styles.page_container} style={{ textAlign: 'center', padding: '3rem' }}>
+            <div className={styles.loading_container}>
                 جاري التحميل...
             </div>
         );
@@ -98,129 +103,131 @@ export default function InstitutionRequestDetails() {
     if (!request) return null;
 
     return (
-        <div className={styles.page_container}>
+        <>
+            <div className={styles.page_container}>
 
-            {/* Header */}
-            <div className={styles.page_header}>
-                <div>
-                    <h1>
-                        تفاصيل طلب المؤسسة
-                    </h1>
+                {/* Header */}
+                <div className={styles.page_header}>
+                    <div>
+                        <h1>
+                            تفاصيل طلب المؤسسة
+                        </h1>
 
-                    <p>
-                        مراجعة طلب الانضمام إلى منصة المعاملات الحكومية
-                    </p>
-                </div>
-
-                <span className={styles.status_badge}>
-                    {mapInstitutionStatus(request.status)}
-                </span>
-            </div>
-
-            <div className={styles.content_grid}>
-
-                {/* Details */}
-                <div className={styles.details_card}>
-
-                    <div className={styles.card_header}>
-                        <h2>
-                            معلومات المؤسسة
-                        </h2>
+                        <p>
+                            مراجعة طلب الانضمام إلى منصة المعاملات الحكومية
+                        </p>
                     </div>
 
-                    <div className={styles.info_grid}>
+                    <span className={styles.status_badge}>
+                        {mapInstitutionStatus(request.status)}
+                    </span>
+                </div>
 
-                        <div className={styles.info_item}>
-                            <MdBusiness size={22}/>
-                            <div>
-                                <p>اسم المؤسسة</p>
-                                <h4>{request.name}</h4>
-                            </div>
+                <div className={styles.content_grid}>
+
+                    {/* Details */}
+                    <div className={styles.details_card}>
+
+                        <div className={styles.card_header}>
+                            <h2>
+                                معلومات المؤسسة
+                            </h2>
                         </div>
 
-                        {request.description && (
+                        <div className={styles.info_grid}>
+
                             <div className={styles.info_item}>
-                                <MdDescription size={22}/>
+                                <MdBusiness size={22}/>
                                 <div>
-                                    <p>الوصف</p>
-                                    <h4>{request.description}</h4>
+                                    <p>اسم المؤسسة</p>
+                                    <h4>{request.name}</h4>
+                                </div>
+                            </div>
+
+                            {request.description && (
+                                <div className={styles.info_item}>
+                                    <MdDescription size={22}/>
+                                    <div>
+                                        <p>الوصف</p>
+                                        <h4>{request.description}</h4>
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className={styles.info_item}>
+                                <MdCalendarMonth size={22}/>
+                                <div>
+                                    <p>تاريخ تقديم الطلب</p>
+                                    <h4>{new Date(request.created_at).toLocaleDateString('ar-SY')}</h4>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        {/* Photos */}
+                        {request.paragraph_photos?.photos && request.paragraph_photos.photos.length > 0 && (
+                            <div className={styles.notes_section}>
+                                <h3>الصور المرفقة</h3>
+                                <div className={styles.photo_grid}>
+                                    {request.paragraph_photos.photos.map((photo, idx) => (
+                                        <img
+                                            key={idx}
+                                            src={`${import.meta.env.VITE_API_URL.replace('/api', '')}/${photo}`}
+                                            alt={`صورة ${idx + 1}`}
+                                        />
+                                    ))}
                                 </div>
                             </div>
                         )}
 
-                        <div className={styles.info_item}>
-                            <MdCalendarMonth size={22}/>
-                            <div>
-                                <p>تاريخ تقديم الطلب</p>
-                                <h4>{new Date(request.created_at).toLocaleDateString('ar-SY')}</h4>
-                            </div>
-                        </div>
-
                     </div>
 
-                    {/* Photos */}
-                    {request.paragraph_photos?.photos && request.paragraph_photos.photos.length > 0 && (
-                        <div className={styles.notes_section}>
-                            <h3>الصور المرفقة</h3>
-                            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-                                {request.paragraph_photos.photos.map((photo, idx) => (
-                                    <img
-                                        key={idx}
-                                        src={`${import.meta.env.VITE_API_URL.replace('/api', '')}/${photo}`}
-                                        alt={`صورة ${idx + 1}`}
-                                        style={{ width: '150px', height: '150px', objectFit: 'cover', borderRadius: '8px' }}
-                                    />
-                                ))}
+                    {/* Actions */}
+                    <div className={styles.actions_card}>
+
+                        <h3>
+                            إجراءات الطلب
+                        </h3>
+
+                        <button
+                            className={styles.approve_btn}
+                            onClick={() => setConfirmAction('approve')}
+                            disabled={actionLoading}
+                        >
+                            <MdCheckCircle size={20}/>
+                            قبول الطلب
+                        </button>
+
+                        <button
+                            className={styles.reject_btn}
+                            onClick={() => setConfirmAction('reject')}
+                            disabled={actionLoading}
+                        >
+                            <MdCancel size={20}/>
+                            رفض الطلب
+                        </button>
+
+                        {/* Timeline */}
+                        <div className={styles.timeline}>
+
+                            <h4>
+                                سجل الطلب
+                            </h4>
+
+                            <div className={styles.timeline_item}>
+                                <span></span>
+                                <p>
+                                    تم إنشاء الطلب بتاريخ {new Date(request.created_at).toLocaleDateString('ar-SY')}
+                                </p>
                             </div>
-                        </div>
-                    )}
 
-                </div>
+                            <div className={styles.timeline_item}>
+                                <span></span>
+                                <p>
+                                    الطلب بانتظار مراجعة الإدارة
+                                </p>
+                            </div>
 
-                {/* Actions */}
-                <div className={styles.actions_card}>
-
-                    <h3>
-                        إجراءات الطلب
-                    </h3>
-
-                    <button
-                        className={styles.approve_btn}
-                        onClick={handleApprove}
-                        disabled={actionLoading}
-                    >
-                        <MdCheckCircle size={20}/>
-                        قبول الطلب
-                    </button>
-
-                    <button
-                        className={styles.reject_btn}
-                        onClick={handleReject}
-                        disabled={actionLoading}
-                    >
-                        <MdCancel size={20}/>
-                        رفض الطلب
-                    </button>
-
-                    {/* Timeline */}
-                    <div className={styles.timeline}>
-
-                        <h4>
-                            سجل الطلب
-                        </h4>
-
-                        <div className={styles.timeline_item}>
-                            <span></span>
-                            <p>
-                                تم إنشاء الطلب بتاريخ {new Date(request.created_at).toLocaleDateString('ar-SY')}
-                            </p>
-                        </div>
-
-                        <div className={styles.timeline_item}>
-                            <span></span>
-                            <p>
-                                الطلب بانتظار مراجعة الإدارة
-                            </p>
                         </div>
 
                     </div>
@@ -229,6 +236,30 @@ export default function InstitutionRequestDetails() {
 
             </div>
 
-        </div>
+            {/* مودال تأكيد القبول */}
+            <ConfirmationModal
+                isOpen={confirmAction === 'approve'}
+                title="قبول طلب المؤسسة"
+                description={`هل أنت متأكد من قبول طلب "${request.name}"؟ سيتم إنشاء المؤسسة وإرسال بيانات الدخول للمسؤولين.`}
+                confirmText="قبول الطلب"
+                cancelText="إلغاء"
+                onClose={() => setConfirmAction(null)}
+                onConfirm={handleApprove}
+                loading={actionLoading}
+            />
+
+            {/* مودال تأكيد الرفض */}
+            <ConfirmationModal
+                isOpen={confirmAction === 'reject'}
+                title="رفض طلب المؤسسة"
+                description={`هل أنت متأكد من رفض طلب "${request.name}"؟ لا يمكن التراجع عن هذا الإجراء.`}
+                confirmText="رفض الطلب"
+                cancelText="إلغاء"
+                onClose={() => setConfirmAction(null)}
+                onConfirm={handleReject}
+                loading={actionLoading}
+                variant="danger"
+            />
+        </>
     );
 }
