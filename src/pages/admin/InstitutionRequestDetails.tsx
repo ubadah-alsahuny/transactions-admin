@@ -77,20 +77,49 @@ export default function InstitutionRequestDetails() {
         }
     }
 
-    async function handleReject() {
-        if (!request) return;
-        setActionLoading(true);
-        try {
-            await rejectRequest(request.id);
-            toast.error('تم رفض طلب المؤسسة وحذفه');
-            navigate('/admin/institution-requests', { replace: true });
-        } catch (err: any) {
-            toast.error(err?.response?.data?.error || 'فشل رفض الطلب');
-        } finally {
-            setActionLoading(false);
-            setConfirmAction(null);
-        }
+   async function handleReject(reason?: string) {
+
+    if (!request) return;
+
+    setActionLoading(true);
+
+    try {
+
+        await rejectRequest(
+            request.id,
+            reason
+        );
+
+        toast.error(
+            'تم رفض طلب المؤسسة'
+        );
+
+        navigate(
+            '/admin/institution-requests',
+            {
+                replace:true
+            }
+        );
+
     }
+    catch(err:any){
+
+        toast.error(
+            err?.response?.data?.error
+            ||
+            'فشل رفض الطلب'
+        );
+
+    }
+    finally{
+
+        setActionLoading(false);
+
+        setConfirmAction(null);
+
+    }
+
+}
 
     if (loading) {
         return (
@@ -249,17 +278,29 @@ export default function InstitutionRequestDetails() {
             />
 
             {/* مودال تأكيد الرفض */}
-            <ConfirmationModal
-                isOpen={confirmAction === 'reject'}
-                title="رفض طلب المؤسسة"
-                description={`هل أنت متأكد من رفض طلب "${request.name}"؟ لا يمكن التراجع عن هذا الإجراء.`}
-                confirmText="رفض الطلب"
-                cancelText="إلغاء"
-                onClose={() => setConfirmAction(null)}
-                onConfirm={handleReject}
-                loading={actionLoading}
-                variant="danger"
-            />
+           <ConfirmationModal
+
+    isOpen={confirmAction === 'reject'}
+
+    title="رفض طلب المؤسسة"
+
+    description={`هل أنت متأكد من رفض طلب "${request.name}" ؟`}
+
+    confirmText="رفض الطلب"
+
+    cancelText="إلغاء"
+
+    onClose={() => setConfirmAction(null)}
+
+    onConfirm={handleReject}
+
+    loading={actionLoading}
+
+    variant="danger"
+
+    showReasonInput={true}
+
+/>
         </>
     );
 }

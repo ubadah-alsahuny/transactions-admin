@@ -18,6 +18,7 @@ export default function InstitutionRegistration() {
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
     const [description, setDescription] = useState('');
     const [photos, setPhotos] = useState<File[]>([]);
     const [previews, setPreviews] = useState<string[]>([]);
@@ -79,6 +80,11 @@ export default function InstitutionRegistration() {
         });
     }
 
+    function validateEmail(email: string): boolean {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         setError('');
@@ -86,6 +92,14 @@ export default function InstitutionRegistration() {
 
         if (!name.trim()) {
             setError('يرجى إدخال اسم المؤسسة');
+            return;
+        }
+        if (!email.trim()) {
+            setError('يرجى إدخال البريد الإلكتروني');
+            return;
+        }
+        if (!validateEmail(email.trim())) {
+            setError('يرجى إدخال بريد إلكتروني صحيح');
             return;
         }
         if (!description.trim()) {
@@ -99,9 +113,15 @@ export default function InstitutionRegistration() {
 
         try {
             setLoading(true);
-            await submitRegistration({ name: name.trim(), description: description.trim(), photos });
+            await submitRegistration({ 
+                name: name.trim(), 
+                email: email.trim(),
+                description: description.trim(), 
+                photos 
+            });
             setSuccess(true);
             setName('');
+            setEmail('');
             setDescription('');
             setPhotos([]);
             setPreviews([]);
@@ -207,6 +227,24 @@ export default function InstitutionRegistration() {
 
                                 <span className={styles.field_hint}>
                                     الاسم الرسمي الكامل للمؤسسة أو الوزارة الحكومية
+                                </span>
+
+                            </div>
+
+                            <div className={styles.input_group}>
+
+                                <label>البريد الإلكتروني</label>
+
+                                <input
+                                    type="email"
+                                    placeholder="example@gov.sy"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    required
+                                />
+
+                                <span className={styles.field_hint}>
+                                    البريد الإلكتروني الرسمي للمؤسسة لاستلام إشعارات الطلب
                                 </span>
 
                             </div>
