@@ -1,7 +1,7 @@
 .page_container {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 24px;
     direction: rtl;
     animation: fadeIn 0.6s ease-out;
 }
@@ -31,8 +31,8 @@
         rgba(5, 66, 57, 0.06)
     );
     border: 1px solid var(--color-outine);
-    border-radius: 30px;
-    padding: 32px 36px;
+    border-radius: 24px;
+    padding: 26px 28px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     animation: slideDown 0.6s ease-out;
     position: relative;
@@ -85,7 +85,7 @@
 }
 
 .page_header h1 {
-    font-size: 34px;
+    font-size: 28px;
     color: var(--color-accent);
     font-weight: 700;
     margin: 0;
@@ -98,15 +98,15 @@
 .page_header p {
     margin-top: 8px;
     color: var(--color-sub-text);
-    font-size: 15px;
+    font-size: 12px;
 }
 
 .status_badge {
     background: rgba(66, 129, 119, 0.12);
     color: var(--color-accent);
-    padding: 12px 22px;
+    padding: 10px 18px;
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
     position: relative;
     z-index: 1;
@@ -149,7 +149,7 @@
 .content_grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 24px;
+    gap: 20px;
     animation: fadeInUp 0.6s ease-out 0.2s both;
 }
 
@@ -171,8 +171,8 @@
 .details_card,
 .actions_card {
     background: var(--color-section);
-    border-radius: 28px;
-    padding: 32px;
+    border-radius: 22px;
+    padding: 26px;
     border: 1px solid var(--color-outine);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -185,11 +185,11 @@
 }
 
 .card_header {
-    margin-bottom: 28px;
+    margin-bottom: 22px;
 }
 
 .card_header h2 {
-    font-size: 24px;
+    font-size: 20px;
     color: var(--color-text);
     position: relative;
     display: inline-block;
@@ -213,15 +213,15 @@
 .info_grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: 16px;
 }
 
 .info_item {
     background: var(--color-primary);
-    border-radius: 20px;
-    padding: 22px;
+    border-radius: 16px;
+    padding: 18px;
     display: flex;
-    gap: 16px;
+    gap: 12px;
     align-items: center;
     border: 1px solid var(--color-outine);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -270,13 +270,13 @@
 .info_item p {
     color: var(--color-sub-text);
     margin-bottom: 6px;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 500;
 }
 
 .info_item h4 {
     color: var(--color-text);
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 600;
     word-break: break-word;
     line-height: 1.5;
@@ -287,13 +287,13 @@
 ========================= */
 
 .notes_section {
-    margin-top: 40px;
+    margin-top: 32px;
 }
 
 .notes_section h3 {
     margin-bottom: 16px;
     color: var(--color-text);
-    font-size: 20px;
+    font-size: 16px;
     position: relative;
     display: inline-block;
 }
@@ -311,12 +311,12 @@
 
 .notes_section textarea {
     width: 100%;
-    height: 160px;
+    height: 130px;
     resize: none;
-    border-radius: 18px;
+    border-radius: 14px;
     border: 1px solid var(--color-outine);
-    padding: 18px;
-    font-size: 15px;
+    padding: 14px;
+    font-size: 13px;
     background: var(--color-primary);
     color: var(--color-text);
     transition: all 0.3s ease;
@@ -340,10 +340,10 @@
 }
 
 .photo_grid img {
-    width: 150px;
-    height: 150px;
+    width: 120px;
+    height: 120px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 10px;
     border: 2px solid var(--color-outine);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
@@ -362,13 +362,13 @@
 .actions_card {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
 }
 
 .actions_card h3 {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     color: var(--color-text);
-    font-size: 22px;
+    font-size: 18px;
     position: relative;
     display: inline-block;
 }
@@ -385,16 +385,16 @@
 }
 
 .actions_card button {
-    height: 56px;
+    height: 46px;
     border: none;
-    border-radius: 18px;
-    font-size: 15px;
+    border-radius: 14px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
@@ -455,22 +455,22 @@
 ========================= */
 
 .timeline {
-    margin-top: 30px;
-    padding-top: 30px;
+    margin-top: 24px;
+    padding-top: 24px;
     border-top: 1px solid var(--color-outine);
 }
 
 .timeline h4 {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     color: var(--color-text);
-    font-size: 18px;
+    font-size: 15px;
 }
 
 .timeline_item {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: flex-start;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     position: relative;
 }
 
@@ -485,8 +485,8 @@
 }
 
 .timeline_item span {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: var(--color-action);
     flex-shrink: 0;
@@ -508,7 +508,7 @@
 
 .timeline_item p {
     color: var(--color-text);
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.6;
     flex: 1;
 }
@@ -521,7 +521,7 @@
     text-align: center;
     padding: 4rem 2rem;
     color: var(--color-sub-text);
-    font-size: 18px;
+    font-size: 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -530,8 +530,8 @@
 
 .loading_container::before {
     content: '';
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     border: 3px solid var(--color-outine);
     border-top-color: var(--color-action);
     border-radius: 50%;

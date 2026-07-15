@@ -40,25 +40,7 @@ export function Header() {
                         className={styles.logo}
                     />
 
-                    <div>
 
-                        <h2
-                            className={
-                                styles.platform_title
-                            }
-                        >
-                            منصة إدارة المعاملات الحكومية
-                        </h2>
-
-                        <p
-                            className={
-                                styles.platform_subtitle
-                            }
-                        >
-                            الإدارة المركزية
-                        </p>
-
-                    </div>
 
                 </div>
 

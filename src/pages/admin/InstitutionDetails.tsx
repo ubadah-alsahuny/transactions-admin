@@ -144,7 +144,7 @@ export default function InstitutionDetails() {
 
                         <div className={styles.institution_header}>
                             <div className={styles.icon_box}>
-                                <MdBusiness size={34}/>
+                            <MdBusiness size={28}/>
                             </div>
 
                             <div>
@@ -162,7 +162,7 @@ export default function InstitutionDetails() {
 
                             {institution.description && (
                                 <div className={styles.info_item}>
-                                    <MdDescription size={22}/>
+                                        <MdDescription size={18}/>
                                     <div>
                                         <p>الوصف</p>
                                         <h4>{institution.description}</h4>
@@ -171,7 +171,7 @@ export default function InstitutionDetails() {
                             )}
 
                             <div className={styles.info_item}>
-                                <MdGroups size={22}/>
+                                <MdGroups size={18}/>
                                 <div>
                                     <p>عدد الموظفين</p>
                                     <h4>{institution.employees_count}</h4>
@@ -179,7 +179,7 @@ export default function InstitutionDetails() {
                             </div>
 
                             <div className={styles.info_item}>
-                                <MdBusiness size={22}/>
+                                <MdBusiness size={18}/>
                                 <div>
                                     <p>عدد الأقسام</p>
                                     <h4>{institution.sections_count}</h4>
@@ -187,7 +187,7 @@ export default function InstitutionDetails() {
                             </div>
 
                             <div className={styles.info_item}>
-                                <MdCalendarMonth size={22}/>
+                                <MdCalendarMonth size={18}/>
                                 <div>
                                     <p>تاريخ الإنشاء</p>
                                     <h4>{new Date(institution.created_at).toLocaleDateString('ar-SY')}</h4>
@@ -196,7 +196,7 @@ export default function InstitutionDetails() {
 
                             {institution.manager_email && (
                                 <div className={styles.info_item}>
-                                    <MdEmail size={22}/>
+                                    <MdEmail size={18}/>
                                     <div>
                                         <p>حساب المدير</p>
                                         <h4>{institution.manager_email}</h4>
@@ -206,7 +206,7 @@ export default function InstitutionDetails() {
 
                             {institution.co_manager_email && (
                                 <div className={styles.info_item}>
-                                    <MdEmail size={22}/>
+                                    <MdEmail size={18}/>
                                     <div>
                                         <p>حساب المدير المساعد</p>
                                         <h4>{institution.co_manager_email}</h4>
@@ -229,7 +229,7 @@ export default function InstitutionDetails() {
                                 className={styles.change_password_btn}
                                 onClick={() => setShowPasswordModal('manager')}
                             >
-                                <MdLock size={20}/>
+                                <MdLock size={16}/>
                                 تغيير كلمة سر المدير
                             </button>
                         )}
@@ -239,7 +239,7 @@ export default function InstitutionDetails() {
                                 className={styles.change_password_btn}
                                 onClick={() => setShowPasswordModal('co_manager')}
                             >
-                                <MdLock size={20}/>
+                                <MdLock size={16}/>
                                 تغيير كلمة سر المدير المساعد
                             </button>
                         )}
@@ -248,7 +248,7 @@ export default function InstitutionDetails() {
                             className={styles.delete_btn}
                             onClick={() => setShowDeleteModal(true)}
                         >
-                            <MdDelete size={20}/>
+                            <MdDelete size={16}/>
                             حذف المؤسسة
                         </button>
                     </div>

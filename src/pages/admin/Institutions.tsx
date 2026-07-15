@@ -88,19 +88,12 @@ export default function Institutions() {
                     </div>
 
                     <div className={styles.header_icon}>
-                        <MdBusiness size={34}/>
+                        <MdBusiness size={22}/>
                     </div>
                 </div>
 
                 <div className={styles.table_card}>
 
-                    <div className={styles.table_header}>
-                        <input
-                            type="text"
-                            placeholder="ابحث عن مؤسسة..."
-                            className={styles.search_input}
-                        />
-                    </div>
 
                     <div className={styles.table_wrapper}>
                         <table className={styles.table}>
@@ -166,7 +159,7 @@ export default function Institutions() {
                                                     handleViewInstitution(institution.id)
                                                 }
                                             >
-                                                <MdVisibility size={20}/>
+                                                <MdVisibility size={16}/>
                                             </button>
 
                                             <button
@@ -175,7 +168,7 @@ export default function Institutions() {
                                                     setDeleteTarget(institution)
                                                 }
                                             >
-                                                <MdDelete size={20}/>
+                                                <MdDelete size={16}/>
                                             </button>
 
                                         </div>

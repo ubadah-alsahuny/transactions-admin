@@ -166,7 +166,7 @@ export default function InstitutionRequestDetails() {
                         <div className={styles.info_grid}>
 
                             <div className={styles.info_item}>
-                                <MdBusiness size={22}/>
+                                <MdBusiness size={18}/>
                                 <div>
                                     <p>اسم المؤسسة</p>
                                     <h4>{request.name}</h4>
@@ -175,7 +175,7 @@ export default function InstitutionRequestDetails() {
 
                             {request.description && (
                                 <div className={styles.info_item}>
-                                    <MdDescription size={22}/>
+                                    <MdDescription size={18}/>
                                     <div>
                                         <p>الوصف</p>
                                         <h4>{request.description}</h4>
@@ -184,7 +184,7 @@ export default function InstitutionRequestDetails() {
                             )}
 
                             <div className={styles.info_item}>
-                                <MdCalendarMonth size={22}/>
+                                <MdCalendarMonth size={18}/>
                                 <div>
                                     <p>تاريخ تقديم الطلب</p>
                                     <h4>{new Date(request.created_at).toLocaleDateString('ar-SY')}</h4>
@@ -223,7 +223,7 @@ export default function InstitutionRequestDetails() {
                             onClick={() => setConfirmAction('approve')}
                             disabled={actionLoading}
                         >
-                            <MdCheckCircle size={20}/>
+                            <MdCheckCircle size={16}/>
                             قبول الطلب
                         </button>
 
@@ -232,7 +232,7 @@ export default function InstitutionRequestDetails() {
                             onClick={() => setConfirmAction('reject')}
                             disabled={actionLoading}
                         >
-                            <MdCancel size={20}/>
+                            <MdCancel size={16}/>
                             رفض الطلب
                         </button>
 

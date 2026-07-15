@@ -10,19 +10,15 @@ export default function AdminLayout() {
     return (
         <div className={styles.layouts_container}>
 
-            <Header />
+            <Sidebar />
 
-            <div className={styles.content_wrapper}>
-
-                <Sidebar />
-
+            <div className={styles.main_wrapper}>
+                <Header />
                 <main className={styles.page_container}>
                     <Outlet />
                 </main>
-
+                <Footer />
             </div>
-
-            <Footer />
 
         </div>
     );

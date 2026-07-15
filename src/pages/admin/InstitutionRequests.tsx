@@ -58,7 +58,7 @@ export default function InstitutionRequests() {
                 </div>
 
                 <div className={styles.header_icon}>
-                    <MdVisibility size={34}/>
+                    <MdVisibility size={28}/>
                 </div>
             </div>
 
@@ -131,7 +131,7 @@ export default function InstitutionRequests() {
                                             }
                                             title="عرض التفاصيل"
                                         >
-                                            <MdVisibility size={20}/>
+                                            <MdVisibility size={16}/>
                                         </button>
 
                                     </div>

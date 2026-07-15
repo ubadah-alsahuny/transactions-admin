@@ -18,10 +18,10 @@ export default function Dashboard() {
     const navigate = useNavigate();
 
     const [stats, setStats] = useState([
-        { title: 'إجمالي المؤسسات', value: 0, icon: <MdBusiness size={32}/> },
-        { title: 'طلبات التسجيل', value: 0, icon: <MdPendingActions size={32}/> },
-        { title: 'المؤسسات الفعالة', value: 0, icon: <MdCheckCircle size={32}/> },
-        { title: 'المستخدمون الإداريون', value: 0, icon: <MdGroups size={32}/> },
+        { title: 'إجمالي المؤسسات', value: 0, icon: <MdBusiness size={26}/> },
+        { title: 'طلبات التسجيل', value: 0, icon: <MdPendingActions size={26}/> },
+        { title: 'المؤسسات الفعالة', value: 0, icon: <MdCheckCircle size={26}/> },
+        { title: 'المستخدمون الإداريون', value: 0, icon: <MdGroups size={26}/> },
     ]);
 
     const [recentRequests, setRecentRequests] = useState<
@@ -46,10 +46,10 @@ export default function Dashboard() {
                 const pendingCount = requestsRes.data.pagination.total;
 
                 setStats([
-                    { title: 'إجمالي المؤسسات', value: totalInstitutions, icon: <MdBusiness size={32}/> },
-                    { title: 'طلبات التسجيل', value: pendingCount, icon: <MdPendingActions size={32}/> },
-                    { title: 'المؤسسات الفعالة', value: '—', icon: <MdCheckCircle size={32}/> },
-                    { title: 'المستخدمون الإداريون', value: '—', icon: <MdGroups size={32}/> },
+                    { title: 'إجمالي المؤسسات', value: totalInstitutions, icon: <MdBusiness size={26}/> },
+                    { title: 'طلبات التسجيل', value: pendingCount, icon: <MdPendingActions size={26}/> },
+                    { title: 'المؤسسات الفعالة', value: '—', icon: <MdCheckCircle size={26}/> },
+                    { title: 'المستخدمون الإداريون', value: '—', icon: <MdGroups size={26}/> },
                 ]);
 
                 setRecentRequests(requestsRes.data.items || []);

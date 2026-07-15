@@ -1,7 +1,7 @@
 .dashboard_page {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 24px;
     direction: rtl;
     animation: fadeIn 0.6s ease-out;
 }
@@ -31,8 +31,8 @@
         rgba(5,66,57,.08)
     );
     border: 1px solid var(--color-outine);
-    border-radius: 34px;
-    padding: 40px;
+    border-radius: 22px;
+    padding: 28px;
     position: relative;
     overflow: hidden;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -92,7 +92,7 @@
 }
 
 .page_header h1 {
-    font-size: 38px;
+    font-size: 26px;
     color: var(--color-text);
     font-weight: 800;
     text-align: right;
@@ -111,7 +111,7 @@
     text-align: right;
     position: relative;
     z-index: 1;
-    font-size: 16px;
+    font-size: 12px;
 }
 
 /* =========================
@@ -121,7 +121,7 @@
 .stats_grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: 16px;
     animation: fadeInUp 0.8s ease-out 0.2s both;
 }
 
@@ -138,12 +138,12 @@
 
 .stat_card {
     background: var(--color-section);
-    border-radius: 30px;
-    padding: 28px;
+    border-radius: 20px;
+    padding: 19px;
     border: 1px solid var(--color-outine);
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 15px;
     box-shadow: 0 10px 30px rgba(0,0,0,.04);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
@@ -188,9 +188,9 @@
 }
 
 .stat_icon {
-    width: 78px;
-    height: 78px;
-    border-radius: 24px;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
     background: rgba(66,129,119,.12);
     display: flex;
     justify-content: center;
@@ -214,7 +214,7 @@
 }
 
 .stat_card h3 {
-    font-size: 32px;
+    font-size: 23px;
     font-weight: 800;
     color: var(--color-text);
     text-align: right;
@@ -246,7 +246,7 @@
 .content_grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 24px;
+    gap: 16px;
     animation: fadeInUp 0.8s ease-out 0.4s both;
 }
 
@@ -257,8 +257,8 @@
 .table_card,
 .quick_actions {
     background: var(--color-section);
-    border-radius: 30px;
-    padding: 30px;
+    border-radius: 20px;
+    padding: 21px;
     border: 1px solid var(--color-outine);
     box-shadow: 0 10px 30px rgba(0,0,0,.04);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -278,7 +278,7 @@
 
 .card_header h2,
 .quick_actions h2 {
-    font-size: 24px;
+    font-size: 16px;
     color: var(--color-text);
     text-align: right;
     position: relative;
@@ -311,7 +311,7 @@
 }
 
 .table thead th {
-    padding: 22px 18px;
+    padding: 14px 12px;
     text-align: right;
     vertical-align: middle;
     color: var(--color-text);
@@ -335,7 +335,7 @@
 }
 
 .table tbody td {
-    padding: 22px 18px;
+    padding: 14px 12px;
     vertical-align: middle;
     color: var(--color-text);
     border-top: 1px solid var(--color-outine);
@@ -371,9 +371,9 @@
 .badge {
     background: rgba(66,129,119,.15);
     color: var(--color-action);
-    padding: 10px 18px;
+    padding: 8px 15px;
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
@@ -416,7 +416,7 @@
 .quick_actions {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 12px;
     position: relative;
     overflow: hidden;
 }
@@ -450,12 +450,12 @@
 }
 
 .quick_actions button {
-    height: 58px;
+    height: 42px;
     border: none;
-    border-radius: 20px;
+    border-radius: 14px;
     background: var(--color-action);
     color: white;
-    font-size: 15px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

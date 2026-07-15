@@ -13,7 +13,7 @@
 .header_container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 16px 32px;
+    padding: 10px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -26,12 +26,12 @@
 .logo_section {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 15px;
 }
 
 .logo {
-    width: 64px;
-    height: 64px;
+    width: 46px;
+    height: 46px;
     filter: brightness(var(--color-logo));
     transition: transform 0.3s ease;
 }
@@ -42,7 +42,7 @@
 
 .platform_title {
     color: var(--color-accent);
-    font-size: 22px;
+    font-size: 17px;
     font-weight: 700;
     margin: 0;
     position: relative;
@@ -50,8 +50,8 @@
 
 .platform_subtitle {
     color: var(--color-sub-text);
-    font-size: 14px;
-    margin-top: 4px;
+    font-size: 11px;
+    margin-top: 3px;
 }
 
 /* =========================
@@ -65,10 +65,10 @@
 }
 
 .icon_button {
-    width: 48px;
-    height: 48px;
+    width: 38px;
+    height: 38px;
     border: 1px solid var(--color-outine);
-    border-radius: 14px;
+    border-radius: 10px;
     background: var(--color-primary);
     color: var(--color-text);
     cursor: pointer;
@@ -85,7 +85,7 @@
     position: absolute;
     inset: 0;
     background: var(--color-action);
-    border-radius: 14px;
+    border-radius: 10px;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -125,21 +125,21 @@
 .footer_container {
     max-width: 1400px;
     margin: auto;
-    padding: 24px 32px;
+    padding: 12px 24px;
     text-align: center;
 }
 
 .footer_container h4 {
     color: var(--color-text);
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 600;
     margin: 0;
 }
 
 .footer_container h5 {
     color: var(--color-sub-text);
-    margin-top: 8px;
-    font-size: 14px;
+    margin-top: 6px;
+    font-size: 11px;
     font-weight: 500;
     opacity: 0.8;
     transition: opacity 0.3s ease;
@@ -155,9 +155,9 @@
 
 @media(max-width: 768px) {
     .header_container {
-        padding: 12px 20px;
+        padding: 10px 16px;
         flex-direction: column;
-        gap: 16px;
+        gap: 12px;
     }
 
     .logo_section {
@@ -166,16 +166,16 @@
     }
 
     .logo {
-        width: 52px;
-        height: 52px;
+        width: 46px;
+        height: 46px;
     }
 
     .platform_title {
-        font-size: 18px;
+        font-size: 17px;
     }
 
     .platform_subtitle {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .actions_section {
@@ -184,41 +184,41 @@
     }
 
     .icon_button {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
     }
 
     .footer_container {
-        padding: 20px 20px;
+        padding: 12px 16px;
     }
 
     .footer_container h4 {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .footer_container h5 {
-        font-size: 12px;
+        font-size: 11px;
     }
 }
 
 @media(max-width: 480px) {
     .header_container {
-        padding: 10px 16px;
+        padding: 8px 14px;
     }
 
     .logo {
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
     }
 
     .platform_title {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .icon_button {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
     }
 }
