@@ -4,6 +4,7 @@ import {
     MdDashboard,
     MdBusiness,
     MdPendingActions,
+    MdHistory,
     MdLogout
 } from 'react-icons/md';
 
@@ -19,6 +20,11 @@ export function Sidebar() {
             title: 'لوحة التحكم',
             path: '/admin',
             icon: <MdDashboard size={22}/>
+        },
+        {
+            title: 'سجل المعاملات',
+            path: '/admin/transaction-history',
+            icon: <MdHistory size={22}/>
         },
         {
             title: 'طلبات المؤسسات',

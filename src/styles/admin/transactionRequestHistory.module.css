@@ -1,0 +1,170 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    direction: rtl;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(
+        135deg,
+        rgba(66, 129, 119, 0.10),
+        rgba(5, 66, 57, 0.05)
+    );
+    border: 1px solid var(--color-outine);
+    border-radius: 18px;
+    padding: 16px 18px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--color-accent);
+    font-weight: 800;
+}
+
+.header p {
+    margin: 6px 0 0 0;
+    color: var(--color-sub-text);
+    font-size: 12px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid var(--color-outine);
+    background: rgba(66, 129, 119, 0.12);
+    color: var(--color-accent);
+}
+
+.badge[data-status="approved"],
+.badge[data-status="completed"] {
+    background: rgba(5, 150, 105, 0.12);
+    border-color: rgba(5, 150, 105, 0.22);
+    color: #059669;
+}
+
+.badge[data-status="rejected"] {
+    background: rgba(220, 38, 38, 0.10);
+    border-color: rgba(220, 38, 38, 0.22);
+    color: #dc2626;
+}
+
+.badge[data-status="pending"],
+.badge[data-status="waiting"] {
+    background: rgba(234, 179, 8, 0.12);
+    border-color: rgba(234, 179, 8, 0.25);
+    color: #a16207;
+}
+
+.searchCard {
+    background: var(--color-section);
+    border: 1px solid var(--color-outine);
+    border-radius: 18px;
+    padding: 14px;
+}
+
+.searchRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.searchInput {
+    flex: 1;
+    min-width: 0;
+}
+
+.loading {
+    text-align: center;
+    padding: 12px;
+    color: var(--color-sub-text);
+    font-size: 12px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.actionsRow {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.actionsRow button {
+    min-height: 40px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.timelineCard {
+    background: var(--color-section);
+    border: 1px solid var(--color-outine);
+    border-radius: 18px;
+    padding: 14px;
+}
+
+.timelineHeader {
+    margin-bottom: 10px;
+}
+
+.timelineHeader h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.stepHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.stepTitles {
+    min-width: 0;
+}
+
+.stepTitles h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.stepTitles p {
+    margin: 6px 0 0 0;
+    font-size: 11px;
+    color: var(--color-sub-text);
+}
+
+.stepBody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .searchRow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
