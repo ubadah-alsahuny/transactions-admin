@@ -14,9 +14,14 @@ const MAX_FILES = 3;
 
 export default function InstitutionRegistration() {
 
+    const [institutionLogo, setInstitutionLogo] =
+    useState<File | null>(null);
+
+const [logoName, setLogoName] =
+    useState('');
     const navigate = useNavigate();
     const fileInputRef = useRef<HTMLInputElement>(null);
-
+    const logoInputRef = useRef<HTMLInputElement>(null);
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [description, setDescription] = useState('');
@@ -85,6 +90,26 @@ export default function InstitutionRegistration() {
         return emailRegex.test(email);
     }
 
+    function handleLogo(file: File | null) {
+
+    if (!file) return;
+
+    if (file.type !== 'image/svg+xml') {
+
+        setError(
+            'يسمح فقط بملفات SVG للشعار'
+        );
+
+        return;
+    }
+
+    setInstitutionLogo(file);
+
+    setLogoName(file.name);
+
+    setError('');
+}
+
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         setError('');
@@ -111,13 +136,23 @@ export default function InstitutionRegistration() {
             return;
         }
 
+        if (!institutionLogo) {
+
+    setError(
+        'يرجى رفع شعار المؤسسة بصيغة SVG'
+    );
+
+    return;
+}
+
         try {
             setLoading(true);
             await submitRegistration({ 
                 name: name.trim(), 
                 email: email.trim(),
                 description: description.trim(), 
-                photos 
+                photos,
+                logo: institutionLogo
             });
             setSuccess(true);
             setName('');
@@ -125,6 +160,8 @@ export default function InstitutionRegistration() {
             setDescription('');
             setPhotos([]);
             setPreviews([]);
+            setInstitutionLogo(null);
+            setLogoName('');
         } catch (err: any) {
             setError(err?.response?.data?.error || 'فشل إرسال الطلب. حاول مرة أخرى.');
         } finally {
@@ -265,6 +302,49 @@ export default function InstitutionRegistration() {
                                 </span>
 
                             </div>
+
+                            <div className={styles.input_group}>
+
+    <label>
+        شعار المؤسسة (SVG)
+    </label>
+
+    <div
+        className={styles.file_upload_area}
+        onClick={() => logoInputRef.current?.click()}
+    >
+
+        <div className={styles.file_upload_icon}>
+            🖼️
+        </div>
+
+        <div className={styles.file_upload_text}>
+
+            {logoName
+                ? logoName
+                : 'اضغط لاختيار شعار المؤسسة'}
+
+        </div>
+
+        <div className={styles.file_upload_hint}>
+            يسمح فقط بملفات SVG
+        </div>
+
+    </div>
+
+    <input
+        ref={logoInputRef}
+        type="file"
+        accept=".svg,image/svg+xml"
+        style={{ display: 'none' }}
+        onChange={(e) =>
+            handleLogo(
+                e.target.files?.[0] || null
+            )
+        }
+    />
+
+</div>
 
                             <div className={styles.input_group}>
 

@@ -23,6 +23,7 @@ type InstitutionData = {
     name: string;
     status: string;
     description?: string;
+    logo_svg?: string;
     paragraph_photos?: { photos: string[] };
     created_at: string;
     sections_count: number;
@@ -140,26 +141,40 @@ export default function InstitutionDetails() {
                 <div className={styles.content_grid}>
 
                     {/* Main Info */}
-                    <div className={styles.info_card}>
+                  <div className={styles.info_card}>
 
-                        <div className={styles.institution_header}>
-                            <div className={styles.icon_box}>
-                            <MdBusiness size={28}/>
-                            </div>
+    <div className={styles.institution_header} style={{ flexDirection: 'column', textAlign: 'center' }}>
 
-                            <div>
-                                <h2>
-                                    {institution.name}
-                                </h2>
+        <div className={styles.icon_box}   style={{ marginTop: '16px' }}>
+            <img
+                src={`${import.meta.env.VITE_API_URL.replace('/api', '')}/${institution.logo_svg}`}
+                alt={institution.name}
 
-                                <span className={styles.status_badge}>
-                                    {mapInstitutionStatus(institution.status)}
-                                </span>
-                            </div>
-                        </div>
+                    onError={(e) => {
+            (e.target as HTMLImageElement).src = `${import.meta.env.VITE_API_URL.replace('/api', '')}/api/services/syria-logo.svg`;
+        }}
 
-                        <div className={styles.info_grid}>
+                  style={{
+            width: '90px',
+            height: '90px',
+            objectFit: 'contain',
+        }}
+                className={styles.logo}
+            />
+        </div>
 
+        <div>
+            <h2>{institution.name}</h2>
+
+            <span className={styles.status_badge}>
+                {mapInstitutionStatus(institution.status)}
+            </span>
+        </div>
+
+    </div>
+
+    <div className={styles.info_grid}>
+        
                             {institution.description && (
                                 <div className={styles.info_item}>
                                         <MdDescription size={18}/>

@@ -5,6 +5,7 @@ export type RegistrationData = {
     email: string;
     description: string;
     photos: File[];
+    logo: File;
 };
 
 export async function submitRegistration(data: RegistrationData) {
@@ -12,6 +13,7 @@ export async function submitRegistration(data: RegistrationData) {
     formData.append('name', data.name);
     formData.append('email', data.email);
     formData.append('description', data.description);
+    formData.append('institutionLogo', data.logo);
     data.photos.forEach((file) => {
         formData.append('paragraphPhotos', file);
     });

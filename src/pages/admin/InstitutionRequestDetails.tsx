@@ -20,6 +20,7 @@ type RequestData = {
     name: string;
     description?: string;
     status: string;
+    logo_svg?: string;
     paragraph_photos?: { photos: string[] };
     created_at: string;
 };
@@ -192,6 +193,22 @@ export default function InstitutionRequestDetails() {
                             </div>
 
                         </div>
+
+                        {request.logo_svg && (
+
+   <div className={styles.logo_section}>
+    <h3>شعار المؤسسة</h3>
+
+    <div className={styles.photo_grid}>
+        <img
+            className={styles.logo}
+            src={`${import.meta.env.VITE_API_URL.replace('/api', '')}/${request.logo_svg}`}
+            alt="Institution Logo"
+        />
+    </div>
+</div>
+
+)}
 
                         {/* Photos */}
                         {request.paragraph_photos?.photos && request.paragraph_photos.photos.length > 0 && (

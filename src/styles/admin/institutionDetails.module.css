@@ -585,4 +585,45 @@ html.dark-theme .delete_btn {
         animation: none;
         transition: none;
     }
+
+ /* =========================
+   Logo Styling
+========================= */
+
+.icon_box {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    border-radius: 18px;
+    background: var(--color-primary);
+    border: 1px solid var(--color-outine);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 10px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon_box:hover {
+    transform: scale(1.05);
+    border-color: var(--color-accent);
+    box-shadow: 0 8px 25px rgba(66, 129, 119, 0.15);
+}
+
+.logo{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    display:block;
+}
+
+.icon_box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
 }
