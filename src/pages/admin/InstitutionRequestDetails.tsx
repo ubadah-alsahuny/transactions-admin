@@ -9,6 +9,7 @@ import {
     MdCalendarMonth,
     MdCheckCircle,
     MdCancel,
+    MdBadge,
 } from 'react-icons/md';
 
 import { getRequestDetails, approveRequest, rejectRequest } from '@/services/institutionRequests.service';
@@ -18,6 +19,7 @@ import { ConfirmationModal } from '@/components/ui/modal/ConfirmationModal';
 type RequestData = {
     id: string;
     name: string;
+    government_code?: string;
     description?: string;
     status: string;
     logo_svg?: string;
@@ -78,49 +80,54 @@ export default function InstitutionRequestDetails() {
         }
     }
 
-   async function handleReject(reason?: string) {
+    async function handleReject(reason?: string) {
 
-    if (!request) return;
+        if (!request) return;
 
-    setActionLoading(true);
+        if (!reason || !reason.trim()) {
+            toast.error('يرجى إدخال سبب الرفض');
+            return;
+        }
 
-    try {
+        setActionLoading(true);
 
-        await rejectRequest(
-            request.id,
-            reason
-        );
+        try {
 
-        toast.error(
-            'تم رفض طلب المؤسسة'
-        );
+            await rejectRequest(
+                request.id,
+                reason.trim()
+            );
 
-        navigate(
-            '/admin/institution-requests',
-            {
-                replace:true
-            }
-        );
+            toast.error(
+                'تم رفض طلب المؤسسة'
+            );
+
+            navigate(
+                '/admin/institution-requests',
+                {
+                    replace: true
+                }
+            );
+
+        }
+        catch (err: any) {
+
+            toast.error(
+                err?.response?.data?.error
+                ||
+                'فشل رفض الطلب'
+            );
+
+        }
+        finally {
+
+            setActionLoading(false);
+
+            setConfirmAction(null);
+
+        }
 
     }
-    catch(err:any){
-
-        toast.error(
-            err?.response?.data?.error
-            ||
-            'فشل رفض الطلب'
-        );
-
-    }
-    finally{
-
-        setActionLoading(false);
-
-        setConfirmAction(null);
-
-    }
-
-}
 
     if (loading) {
         return (
@@ -174,6 +181,16 @@ export default function InstitutionRequestDetails() {
                                 </div>
                             </div>
 
+                            {request.government_code && (
+                                <div className={styles.info_item}>
+                                    <MdBadge size={18}/>
+                                    <div>
+                                        <p>الرمز الحكومي</p>
+                                        <h4>{request.government_code}</h4>
+                                    </div>
+                                </div>
+                            )}
+
                             {request.description && (
                                 <div className={styles.info_item}>
                                     <MdDescription size={18}/>
@@ -196,19 +213,19 @@ export default function InstitutionRequestDetails() {
 
                         {request.logo_svg && (
 
-   <div className={styles.logo_section}>
-    <h3>شعار المؤسسة</h3>
+                            <div className={styles.logo_section}>
+                                <h3>شعار المؤسسة</h3>
 
-    <div className={styles.photo_grid}>
-        <img
-            className={styles.logo}
-            src={`${import.meta.env.VITE_API_URL.replace('/api', '')}/${request.logo_svg}`}
-            alt="Institution Logo"
-        />
-    </div>
-</div>
+                                <div className={styles.photo_grid}>
+                                    <img
+                                        className={styles.logo}
+                                        src={`${import.meta.env.VITE_API_URL.replace('/api', '')}/${request.logo_svg}`}
+                                        alt="Institution Logo"
+                                    />
+                                </div>
+                            </div>
 
-)}
+                        )}
 
                         {/* Photos */}
                         {request.paragraph_photos?.photos && request.paragraph_photos.photos.length > 0 && (
@@ -295,29 +312,18 @@ export default function InstitutionRequestDetails() {
             />
 
             {/* مودال تأكيد الرفض */}
-           <ConfirmationModal
-
-    isOpen={confirmAction === 'reject'}
-
-    title="رفض طلب المؤسسة"
-
-    description={`هل أنت متأكد من رفض طلب "${request.name}" ؟`}
-
-    confirmText="رفض الطلب"
-
-    cancelText="إلغاء"
-
-    onClose={() => setConfirmAction(null)}
-
-    onConfirm={handleReject}
-
-    loading={actionLoading}
-
-    variant="danger"
-
-    showReasonInput={true}
-
-/>
+            <ConfirmationModal
+                isOpen={confirmAction === 'reject'}
+                title="رفض طلب المؤسسة"
+                description={`هل أنت متأكد من رفض طلب "${request.name}" ؟`}
+                confirmText="رفض الطلب"
+                cancelText="إلغاء"
+                onClose={() => setConfirmAction(null)}
+                onConfirm={handleReject}
+                loading={actionLoading}
+                variant="danger"
+                showReasonInput={true}
+            />
         </>
     );
 }

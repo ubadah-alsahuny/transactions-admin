@@ -14,16 +14,15 @@ const MAX_FILES = 3;
 
 export default function InstitutionRegistration() {
 
-    const [institutionLogo, setInstitutionLogo] =
-    useState<File | null>(null);
-
-const [logoName, setLogoName] =
-    useState('');
+    const [institutionLogo, setInstitutionLogo] = useState<File | null>(null);
+    const [logoName, setLogoName] = useState('');
+    const [logoPreview, setLogoPreview] = useState<string>(''); // جديد للمعاينة
     const navigate = useNavigate();
     const fileInputRef = useRef<HTMLInputElement>(null);
     const logoInputRef = useRef<HTMLInputElement>(null);
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
+    const [governmentCode, setGovernmentCode] = useState('');
     const [description, setDescription] = useState('');
     const [photos, setPhotos] = useState<File[]>([]);
     const [previews, setPreviews] = useState<string[]>([]);
@@ -91,24 +90,25 @@ const [logoName, setLogoName] =
     }
 
     function handleLogo(file: File | null) {
+        if (!file) return;
 
-    if (!file) return;
+        if (file.type !== 'image/svg+xml') {
+            setError('يسمح فقط بملفات SVG للشعار');
+            return;
+        }
 
-    if (file.type !== 'image/svg+xml') {
-
-        setError(
-            'يسمح فقط بملفات SVG للشعار'
-        );
-
-        return;
+        setInstitutionLogo(file);
+        setLogoName(file.name);
+        
+        // إنشاء معاينة للـ SVG
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            setLogoPreview(e.target?.result as string);
+        };
+        reader.readAsDataURL(file);
+        
+        setError('');
     }
-
-    setInstitutionLogo(file);
-
-    setLogoName(file.name);
-
-    setError('');
-}
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
@@ -117,6 +117,10 @@ const [logoName, setLogoName] =
 
         if (!name.trim()) {
             setError('يرجى إدخال اسم المؤسسة');
+            return;
+        }
+        if (!governmentCode.trim()) {
+            setError('يرجى إدخال الرمز الحكومي');
             return;
         }
         if (!email.trim()) {
@@ -137,19 +141,16 @@ const [logoName, setLogoName] =
         }
 
         if (!institutionLogo) {
-
-    setError(
-        'يرجى رفع شعار المؤسسة بصيغة SVG'
-    );
-
-    return;
-}
+            setError('يرجى رفع شعار المؤسسة بصيغة SVG');
+            return;
+        }
 
         try {
             setLoading(true);
             await submitRegistration({ 
                 name: name.trim(), 
                 email: email.trim(),
+                governmentCode: governmentCode.trim(),
                 description: description.trim(), 
                 photos,
                 logo: institutionLogo
@@ -157,11 +158,13 @@ const [logoName, setLogoName] =
             setSuccess(true);
             setName('');
             setEmail('');
+            setGovernmentCode('');
             setDescription('');
             setPhotos([]);
             setPreviews([]);
             setInstitutionLogo(null);
             setLogoName('');
+            setLogoPreview('');
         } catch (err: any) {
             setError(err?.response?.data?.error || 'فشل إرسال الطلب. حاول مرة أخرى.');
         } finally {
@@ -270,6 +273,24 @@ const [logoName, setLogoName] =
 
                             <div className={styles.input_group}>
 
+                                <label>الرمز الحكومي</label>
+
+                                <input
+                                    type="text"
+                                    placeholder="مثال: SYR-TRANS-001"
+                                    value={governmentCode}
+                                    onChange={(e) => setGovernmentCode(e.target.value)}
+                                    required
+                                />
+
+                                <span className={styles.field_hint}>
+                                    الرمز الحكومي الفريد الخاص بالمؤسسة
+                                </span>
+
+                            </div>
+
+                            <div className={styles.input_group}>
+
                                 <label>البريد الإلكتروني</label>
 
                                 <input
@@ -305,46 +326,53 @@ const [logoName, setLogoName] =
 
                             <div className={styles.input_group}>
 
-    <label>
-        شعار المؤسسة (SVG)
-    </label>
+                                <label>شعار المؤسسة (SVG)</label>
 
-    <div
-        className={styles.file_upload_area}
-        onClick={() => logoInputRef.current?.click()}
-    >
+                                <div
+                                    className={styles.file_upload_area}
+                                    onClick={() => logoInputRef.current?.click()}
+                                >
 
-        <div className={styles.file_upload_icon}>
-            🖼️
-        </div>
+                                    {logoPreview ? (
+                                        <div className={styles.logo_preview_container}>
+                                            <img 
+                                                src={logoPreview} 
+                                                alt="شعار المؤسسة" 
+                                                className={styles.logo_preview}
+                                            />
+                                            <span className={styles.logo_name}>{logoName}</span>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            <div className={styles.file_upload_icon}>
+                                                🖼️
+                                            </div>
 
-        <div className={styles.file_upload_text}>
+                                            <div className={styles.file_upload_text}>
+                                                اضغط لاختيار شعار المؤسسة
+                                            </div>
 
-            {logoName
-                ? logoName
-                : 'اضغط لاختيار شعار المؤسسة'}
+                                            <div className={styles.file_upload_hint}>
+                                                يسمح فقط بملفات SVG
+                                            </div>
+                                        </>
+                                    )}
 
-        </div>
+                                </div>
 
-        <div className={styles.file_upload_hint}>
-            يسمح فقط بملفات SVG
-        </div>
+                                <input
+                                    ref={logoInputRef}
+                                    type="file"
+                                    accept=".svg,image/svg+xml"
+                                    style={{ display: 'none' }}
+                                    onChange={(e) =>
+                                        handleLogo(
+                                            e.target.files?.[0] || null
+                                        )
+                                    }
+                                />
 
-    </div>
-
-    <input
-        ref={logoInputRef}
-        type="file"
-        accept=".svg,image/svg+xml"
-        style={{ display: 'none' }}
-        onChange={(e) =>
-            handleLogo(
-                e.target.files?.[0] || null
-            )
-        }
-    />
-
-</div>
+                            </div>
 
                             <div className={styles.input_group}>
 

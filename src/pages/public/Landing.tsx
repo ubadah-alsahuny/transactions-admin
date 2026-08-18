@@ -225,7 +225,7 @@ export default function LandingPage() {
 
             </section>
 
-            {/* Preview Form - تم تعديل البيانات هنا فقط */}
+            {/* Preview Form - مثال بيانات التسجيل */}
             <section className={styles.preview_section}>
 
                 <div className={styles.section_title}>
@@ -248,11 +248,34 @@ export default function LandingPage() {
                     </div>
 
                     <div className={styles.preview_field}>
+                        <label>الرمز الحكومي</label>
+                        <input
+                            disabled
+                            value="SYR-TRANS-001"
+                        />
+                    </div>
+
+                    <div className={styles.preview_field}>
+                        <label>البريد الإلكتروني الرسمي</label>
+                        <input
+                            disabled
+                            value="transport@gov.sy"
+                        />
+                    </div>
+
+                    <div className={styles.preview_field}>
                         <label>وصف كامل عن المؤسسة وعملها</label>
                         <textarea
                             disabled
                             value="وزارة مسؤولة عن تنظيم وإدارة قطاع النقل البري والجوي والبحري في الجمهورية العربية السورية، وتعمل على تطوير البنية التحتية لشبكات الطرق والمواصلات العامة."
                         />
+                    </div>
+
+                    <div className={styles.preview_field}>
+                        <label>شعار المؤسسة</label>
+                        <div className={styles.preview_docs}>
+                            <span>🖼️ شعار وزارة النقل.svg</span>
+                        </div>
                     </div>
 
                     <div className={styles.preview_field}>

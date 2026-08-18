@@ -11,6 +11,7 @@ import {
     MdDescription,
     MdEmail,
     MdLock,
+    MdBadge,
 } from 'react-icons/md';
 
 import { getInstitutionDetails, deleteInstitution, changeManagerPassword } from '@/services/institutions.service';
@@ -23,6 +24,7 @@ type InstitutionData = {
     name: string;
     status: string;
     description?: string;
+    government_code?: string;
     logo_svg?: string;
     paragraph_photos?: { photos: string[] };
     created_at: string;
@@ -175,6 +177,16 @@ export default function InstitutionDetails() {
 
     <div className={styles.info_grid}>
         
+                            {institution.government_code && (
+                                <div className={styles.info_item}>
+                                    <MdBadge size={18}/>
+                                    <div>
+                                        <p>الرمز الحكومي</p>
+                                        <h4>{institution.government_code}</h4>
+                                    </div>
+                                </div>
+                            )}
+
                             {institution.description && (
                                 <div className={styles.info_item}>
                                         <MdDescription size={18}/>

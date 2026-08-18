@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
+
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
 });
@@ -15,6 +16,21 @@ api.interceptors.request.use((config) => {
 
     return config;
 });
+
+// --- Response interceptor للتحقق من انتهاء التوكن ---
+api.interceptors.response.use(
+    (response) => {
+        return response;
+    },
+    (error) => {
+        if (error.response?.status === 401) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login';
+        }
+        return Promise.reject(error);
+    }
+);
 
 // --- GET request caching (dedup + short TTL) ---
 const cache = new Map<string, { promise: ReturnType<typeof api.get>; timestamp: number }>();
