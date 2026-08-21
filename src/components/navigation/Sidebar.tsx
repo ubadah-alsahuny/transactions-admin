@@ -5,6 +5,7 @@ import {
     MdBusiness,
     MdPendingActions,
     MdHistory,
+    MdGroupOff,
     MdLogout
 } from 'react-icons/md';
 
@@ -35,6 +36,11 @@ export function Sidebar() {
             title: 'إدارة المؤسسات',
             path: '/admin/institutions',
             icon: <MdBusiness size={22}/>
+        },
+        {
+            title: 'الموظفون المفرج عنهم',
+            path: '/admin/unemployed-employees',
+            icon: <MdGroupOff size={22}/>
         },
       
     ];

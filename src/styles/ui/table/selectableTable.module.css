@@ -1,0 +1,152 @@
+.tableContainer {
+    width: 100%;
+    overflow-x: auto;
+    direction: rtl;
+    border: var(--color-outine) 0.1rem solid;
+    border-bottom: none;
+    border-radius: 2rem;
+    corner-shape: squircle;
+    table-layout: fixed;
+}
+
+.selectableContainer {
+    border-radius: 1.25rem;
+}
+
+.customTable {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    text-align: right;
+}
+
+.customTable thead tr {
+    white-space: nowrap;
+    color: var(--color-text);
+    font-size: 1rem;
+    background-color: var(--color-action-hover);
+    border-bottom: 0.1rem solid var(--color-table-outline);
+}
+
+.customTable th,
+.customTable td {
+    padding: 0.85rem 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-bottom: 0.1rem solid var(--color-outine);
+}
+
+.customTable th {
+    color: white;
+}
+
+.customTable td {
+    color: var(--color-text);
+}
+
+.customTable tbody tr:nth-of-type(even) {
+    background-color: var(--color-stripped-rows);
+}
+
+.customTable tbody tr:hover {
+    background-color: color-mix(in srgb, var(--color-action), transparent 85%);
+    transition: 0.2s ease;
+}
+
+.selectedRow {
+    background-color: color-mix(in srgb, var(--color-action), transparent 78%) !important;
+}
+
+.selectedRow:hover {
+    background-color: color-mix(in srgb, var(--color-action), transparent 70%) !important;
+}
+
+/* =========================
+   Selection checkboxes
+========================= */
+
+.checkboxHeader {
+    width: 56px;
+}
+
+.checkHint {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
+    display: block;
+    text-align: center;
+}
+
+.checkboxCell {
+    text-align: center;
+}
+
+.checkboxInput {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 2px solid var(--color-outine);
+    border-radius: 5px;
+    background: var(--color-section);
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.checkboxInput:checked {
+    background: var(--color-action);
+    border-color: var(--color-action);
+}
+
+.checkboxInput:checked::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 4px;
+    width: 4px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkboxInput:hover {
+    border-color: var(--color-action);
+    box-shadow: 0 0 0 3px rgba(66, 129, 119, 0.15);
+}
+
+.selectableContainer .checkboxInput {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.selectableContainer table tbody {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+@media screen and (max-width: 656px) {
+    .customTable {
+        table-layout: fixed;
+        writing-mode: vertical-rl;
+        direction: ltr;
+    }
+
+    .customTable th,
+    .customTable td {
+        writing-mode: horizontal-tb;
+        white-space: wrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        border-bottom: 0.1rem solid var(--color-outine);
+    }
+
+    .checkboxHeader {
+        width: auto;
+    }
+}

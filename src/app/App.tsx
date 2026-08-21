@@ -9,6 +9,7 @@ import InstitutionDetails from '@/pages/admin/InstitutionDetails';
 import Dashboard from '@/pages/admin/Dashboard/Dashboard';
 import InstitutionRequests from '@/pages/admin/InstitutionRequests';
 import Institutions from '@/pages/admin/Institutions';
+import UnemployedEmployees from '@/pages/admin/UnemployedEmployees';
 import AccountPage from '@/pages/admin/Account/AccountPage';
 import TransactionRequestHistoryPage from '@/pages/admin/TransactionRequestHistory/TransactionRequestHistoryPage';
 import BlockchainVerificationPage from '@/pages/admin/BlockchainVerification/BlockchainVerificationPage';
@@ -57,6 +58,9 @@ function App() {
 
                     {/* Institution Details */}
                     <Route path="institutions/:id" element={<InstitutionDetails />} />
+
+                    {/* Unemployed Employees */}
+                    <Route path="unemployed-employees" element={<UnemployedEmployees />} />
 
                     {/* Account */}
                     <Route path="account" element={<AccountPage />} />

@@ -1,0 +1,119 @@
+.section {
+    background: var(--color-section);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    border-radius: 22px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 30px rgba(220, 38, 38, 0.06);
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.headerIcon {
+    color: #dc2626;
+    flex-shrink: 0;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.header p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--color-sub-text);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.card {
+    background: var(--color-primary);
+    border: 1px solid var(--color-outine);
+    border-radius: 16px;
+    padding: 14px 16px;
+    transition: all 0.3s ease;
+    min-width: 0;
+}
+
+.card:hover {
+    border-color: rgba(220, 38, 38, 0.4);
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.08);
+    transform: translateY(-2px);
+}
+
+.cardTop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.codeBadge,
+.roleBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.codeBadge {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.roleBadge {
+    background: rgba(66, 129, 119, 0.1);
+    color: var(--color-action);
+    border: 1px solid rgba(66, 129, 119, 0.2);
+}
+
+.card h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--color-text);
+    word-break: break-word;
+}
+
+.reason {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-sub-text);
+}
+
+.meta {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--color-outine);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-sub-text);
+}
+
+.meta span {
+    color: var(--color-text);
+    font-weight: 800;
+}
