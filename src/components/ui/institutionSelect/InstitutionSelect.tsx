@@ -181,46 +181,48 @@ export function InstitutionSelect({
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    {institutions.map((institution) => {
-                                        const isActive = selected?.id === institution.id;
-                                        return (
-                                            <tr
-                                                key={institution.id}
-                                                className={
-                                                    isActive ? styles.rowActive : undefined
-                                                }
-                                                onClick={() =>
-                                                    selectInstitution(institution)
-                                                }
-                                            >
-                                                <td className={styles.nameCell}>
-                                                    <span className={styles.nameText}>
-                                                        {institution.name}
-                                                    </span>
-                                                    {isActive ? (
-                                                        <MdCheck
-                                                            size={15}
-                                                            className={styles.rowCheck}
-                                                        />
-                                                    ) : null}
-                                                </td>
-                                                <td className={styles.sectionsCell}>
-                                                    {institution.sections_count}
-                                                </td>
-                                                <td className={styles.statusCell}>
-                                                    <span
-                                                        className={`${styles.statusBadge} ${
-                                                            institution.status === 'active'
-                                                                ? styles.statusActive
-                                                                : styles.statusPending
-                                                        }`}
-                                                    >
-                                                        {mapInstitutionStatus(institution.status)}
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
+                                    {institutions
+                                        .filter((institution) => institution.status !== 'suspended')
+                                        .map((institution) => {
+                                            const isActive = selected?.id === institution.id;
+                                            return (
+                                                <tr
+                                                    key={institution.id}
+                                                    className={
+                                                        isActive ? styles.rowActive : undefined
+                                                    }
+                                                    onClick={() =>
+                                                        selectInstitution(institution)
+                                                    }
+                                                >
+                                                    <td className={styles.nameCell}>
+                        <span className={styles.nameText}>
+                            {institution.name}
+                        </span>
+                                                        {isActive ? (
+                                                            <MdCheck
+                                                                size={15}
+                                                                className={styles.rowCheck}
+                                                            />
+                                                        ) : null}
+                                                    </td>
+                                                    <td className={styles.sectionsCell}>
+                                                        {institution.sections_count}
+                                                    </td>
+                                                    <td className={styles.statusCell}>
+                        <span
+                            className={`${styles.statusBadge} ${
+                                institution.status === 'active'
+                                    ? styles.statusActive
+                                    : styles.statusPending
+                            }`}
+                        >
+                            {mapInstitutionStatus(institution.status)}
+                        </span>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
                                     </tbody>
                                 </table>
                             </div>
